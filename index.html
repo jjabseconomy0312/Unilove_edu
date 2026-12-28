@@ -1,0 +1,1387 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F5F6F8">
+<title>서윤 진학 노트</title>
+<style>
+  :root{
+    --ground:#F5F6F8; --card:#FFFFFF; --fill:#F0F2F5;
+    --text:#111214; --quiet:#646A73; --faint:#9AA0A8;
+    --accent:#1A5FD6; --accent-bg:#E9F0FD; --on-accent:#FFFFFF;
+    --warn:#A8531C; --warn-bg:#FAEFE6;
+    --girl:#C2477A; --co:#237C7A; --boy:#5C6677;
+    --g1:#111214; --g2:#474C55; --g3:#7C828C; --g4:#B5BAC2; --g5:#DEE1E6;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --ground:#0F1114; --card:#1A1C21; --fill:rgb(255 255 255 / .07);
+      --text:#F4F5F7; --quiet:#B4B9C3; --faint:#7E8490;
+      --accent:#7CB0FF; --accent-bg:rgb(124 176 255 / .14); --on-accent:#0B1220;
+      --warn:#F09A66; --warn-bg:rgb(240 154 102 / .14);
+      --girl:#F08CB4; --co:#6FC3C0; --boy:#9BA6B8;
+      --g1:#F4F5F7; --g2:#C3C7CF; --g3:#9298A3; --g4:#606571; --g5:#383C46;
+    }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  [hidden]{display:none !important}
+  html{-webkit-text-size-adjust:100%}
+  html,body{margin:0}
+  body{
+    background:var(--ground); color:var(--text);
+    font-family:Pretendard,system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    font-size:15px; line-height:1.55; letter-spacing:-.008em;
+    font-variant-numeric:tabular-nums;
+    word-break:keep-all; overflow-wrap:break-word;
+    padding-bottom:calc(36px + env(safe-area-inset-bottom));
+  }
+  .wrap{max-width:600px;margin:0 auto;padding:0 16px}
+  @media (min-width:720px){ .wrap{max-width:780px;padding:0 24px} }
+  button{font:inherit;color:inherit}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .glyph{width:20px;height:20px;flex:0 0 auto}
+  summary{list-style:none}
+  summary::-webkit-details-marker{display:none}
+
+  /* header */
+  .head{padding-top:calc(env(safe-area-inset-top) + 20px)}
+  .stamp{margin:0;font-size:12px;color:var(--quiet)}
+  h1{margin:4px 0 0;font-size:27px;line-height:1.15;letter-spacing:-.03em;font-weight:800}
+  .lede{margin:6px 0 0;font-size:13.5px;color:var(--quiet)}
+  .lede b{color:var(--text);font-weight:700}
+
+  /* tabs */
+  .tabbar{position:sticky;top:0;z-index:20;background:var(--ground);padding:10px 0 8px}
+  .tabs{display:flex;gap:2px;padding:4px;background:var(--fill);border-radius:999px}
+  .tab{appearance:none;border:0;background:transparent;color:var(--quiet);font-size:12.5px;font-weight:700;
+    letter-spacing:-.03em;min-height:44px;padding:0 4px;border-radius:999px;cursor:pointer;
+    flex:1 1 0;min-width:0;white-space:nowrap;
+    display:flex;align-items:center;justify-content:center;
+    transition:background .15s ease-out,color .15s ease-out,transform .12s ease-out}
+  .tab:active{transform:scale(.97)}
+  .tab[aria-selected="true"]{background:var(--accent);color:var(--on-accent)}
+
+  main{padding-bottom:8px}
+  .panel{display:flex;flex-direction:column;gap:12px;padding-top:6px}
+  .panel[hidden]{display:none}
+  .cap{margin:0;font-size:12.5px;color:var(--quiet);line-height:1.55}
+  .cap b{color:var(--text);font-weight:700}
+  .panel > .cap{margin:0 2px -4px}
+  .card{background:var(--card);border-radius:20px;padding:16px;min-width:0}
+  .card h2{font-size:17.5px;font-weight:800;letter-spacing:-.02em;line-height:1.3;margin:0;text-wrap:balance}
+  .card .cap{margin:4px 0 0}
+  .card > details{margin:0}
+
+  /* group heading */
+  .grp{font-size:13.5px;font-weight:800;letter-spacing:-.01em;line-height:1.3;color:var(--text);
+    margin:10px 2px -4px;display:flex;align-items:baseline;flex-wrap:wrap;gap:0 6px}
+  .grp span{font-size:12px;font-weight:600;color:var(--quiet)}
+
+  /* chips */
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{appearance:none;border:0;background:var(--card);color:var(--quiet);font-size:13px;font-weight:700;
+    min-height:44px;padding:0 15px;border-radius:999px;cursor:pointer;
+    transition:background .15s ease-out,color .15s ease-out,transform .12s ease-out}
+  .card .chip{background:var(--fill)}
+  .chip:active{transform:scale(.97)}
+  .chip[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+
+  /* sex badge */
+  .sex{display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;font-size:11px;font-weight:700;line-height:1;
+    padding:4px 7px 4px 6px;border-radius:999px;background:var(--fill);color:var(--text);white-space:nowrap;letter-spacing:-.01em}
+  .sex::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--quiet)}
+  .sex.yeo::before{background:var(--girl)}
+  .sex.co::before{background:var(--co)}
+  .sex.nam::before{background:var(--boy)}
+
+  /* summary comparison table */
+  .tblcard{padding:14px 10px 12px}
+  .tblcard h2{font-size:15px;margin:0 6px}
+  .tbl{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:4px}
+  .tbl th{font-size:11px;font-weight:700;color:var(--quiet);text-align:left;padding:6px 6px 4px;letter-spacing:0}
+  .tbl td{vertical-align:top;padding:9px 6px;font-size:12.5px;line-height:1.4}
+  .tbl tbody tr{cursor:pointer;transition:background .12s ease-out}
+  .tbl tbody tr:active{background:var(--fill)}
+  .tbl td:first-child b{display:block;font-size:13.5px;font-weight:700;line-height:1.3}
+  .tbl td:first-child span{display:block;font-size:11px;color:var(--quiet);margin-top:1px}
+  .tbl td:nth-child(2) b{display:block;font-size:12.5px;font-weight:700;line-height:1.4}
+  .tbl td:nth-child(2) span{display:block;font-size:11px;color:var(--quiet);line-height:1.4}
+  .tblcard .cap{margin:4px 6px 0}
+
+  /* rules note */
+  .notebox{background:var(--card);border-radius:20px;padding:14px 16px}
+  .notebox h2{font-size:14.5px;font-weight:800;letter-spacing:-.02em;margin:0}
+  .notebox ul{margin:6px 0 0;padding:0;list-style:none}
+  .notebox li{font-size:12.5px;line-height:1.55;padding:3px 0 3px 12px;position:relative}
+  .notebox li::before{content:"";position:absolute;left:0;top:11px;width:4px;height:4px;border-radius:50%;background:var(--faint)}
+  .notebox li b{font-weight:700}
+  .notebox .warn{color:var(--warn);font-weight:700}
+  .notebox .cap{margin:8px 0 0}
+
+  /* school cards (collapsed = 3-4 lines) */
+  .schools{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+  .card.school{padding:0;overflow:hidden;scroll-margin-top:84px}
+  .school details{margin:0}
+  .school summary{display:block;padding:14px 16px 13px;cursor:pointer;border-radius:20px;
+    transition:background .12s ease-out}
+  .school summary:active{background:var(--fill)}
+  .shead{display:flex;align-items:center;gap:8px}
+  .shead h2{font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1.25;flex:0 1 auto;min-width:0}
+  .chev{margin-left:auto;display:inline-flex;flex:0 0 auto;color:var(--quiet);transition:transform .16s ease-out}
+  details[open] > summary .chev{transform:rotate(180deg)}
+  .sub{margin:2px 0 0;font-size:12.5px;color:var(--quiet);line-height:1.45}
+  .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
+  .kpi{background:var(--fill);border-radius:12px;padding:8px 4px 7px;text-align:center;min-width:0}
+  .kpi b{display:block;font-size:17px;font-weight:800;letter-spacing:-.03em;line-height:1.15;white-space:nowrap}
+  .kpi b small{font-size:10.5px;font-weight:600;color:var(--quiet);letter-spacing:0;margin-left:1px}
+  .kpi em{display:block;font-style:normal;font-size:10.5px;color:var(--quiet);line-height:1.3;margin-top:2px}
+  .line{margin:8px 0 0;font-size:12.5px;color:var(--quiet);line-height:1.45}
+  .line b{color:var(--text);font-weight:700}
+
+  /* details body */
+  .det{padding:2px 0 0}
+  .school .det{padding:4px 16px 16px}
+  .det h3{font-size:12px;font-weight:700;color:var(--quiet);margin:16px 0 4px;letter-spacing:0;line-height:1.4}
+  .det h3:first-child{margin-top:10px}
+  .row{display:flex;gap:10px;padding:3px 0}
+  .row .k{flex:0 0 56px;font-size:12px;color:var(--quiet);line-height:1.55;padding-top:1px}
+  .row .v{flex:1;min-width:0;font-size:13.5px;line-height:1.55}
+  .row .v b{font-weight:700}
+  .row .v a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+  .det ul{margin:2px 0 0;padding-left:16px}
+  .det li{font-size:13.5px;line-height:1.55;margin:3px 0}
+  .src{margin:6px 0 0;font-size:11.5px;color:var(--quiet);line-height:1.5}
+  .dlinks{display:flex;flex-wrap:wrap;gap:0 16px;margin-top:6px}
+  .dlinks a{display:inline-flex;align-items:center;min-height:44px;font-size:13px;font-weight:600;
+    color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+
+  /* generic accordion heading */
+  .ds{display:block;min-height:44px;cursor:pointer;border-radius:16px;transition:background .12s ease-out}
+  .ds:active{background:var(--fill)}
+  .dshead{display:flex;align-items:center;gap:8px;min-height:44px}
+  .dshead h2{flex:1;min-width:0;font-size:16px;font-weight:800;letter-spacing:-.02em;line-height:1.3;text-wrap:balance}
+  .ds .cap{margin:0 0 2px}
+
+  /* general high list */
+  .grow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;min-height:56px;padding:6px 0}
+  .gname{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+  .gname b{font-size:15px;font-weight:700;line-height:1.3}
+  .gmeta{font-size:12px;color:var(--quiet);line-height:1.45;margin-top:1px}
+  .gmeta strong{color:var(--text);font-weight:700}
+  .gbar{height:5px;border-radius:99px;background:var(--fill);overflow:hidden;margin-top:6px}
+  .gbar i{display:block;height:100%;border-radius:99px;background:var(--accent)}
+  .gp{text-align:right;min-width:52px}
+  .gp b{font-size:20px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+  .gp small{font-size:11px;font-weight:600;color:var(--quiet);margin-left:1px}
+  .gp em{display:block;font-style:normal;font-size:10.5px;color:var(--quiet);margin-top:1px}
+
+  /* myeongmoon list */
+  .chips.mchips{margin:10px 0 2px}
+  .mgroup + .mgroup{margin-top:4px}
+  .mgroup h3{font-size:12.5px;font-weight:700;color:var(--quiet);margin:14px 0 0}
+  .mgroup h3:first-child{margin-top:0}
+  .mrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;min-height:52px;padding:5px 0}
+  .mname{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+  .mname b{font-size:15px;font-weight:700;line-height:1.3}
+  .mmeta{display:block;font-size:12px;color:var(--quiet);line-height:1.45;margin-top:1px}
+  .mnum{text-align:right;min-width:48px}
+  .mnum b{font-size:21px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+  .mnum small{font-size:11px;font-weight:600;color:var(--quiet);margin-left:1px}
+
+  /* csat */
+  .chgs{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+  .chg{background:var(--fill);border-radius:14px;padding:11px 13px}
+  .chg b{display:block;font-size:14.5px;font-weight:800;letter-spacing:-.02em;line-height:1.35}
+  .chg span{display:block;font-size:12.5px;color:var(--quiet);line-height:1.45;margin-top:2px}
+  .tbl2{width:100%;border-collapse:collapse;margin-top:6px}
+  .tbl2 th{font-size:11px;font-weight:700;color:var(--quiet);text-align:left;padding:2px 0 6px}
+  .tbl2 td{padding:7px 0;font-size:12.5px;line-height:1.45;vertical-align:baseline}
+  .tbl2 td b{font-weight:700;font-size:13px}
+  .tbl2 td:nth-child(2), .tbl2 td:nth-child(3){white-space:nowrap;padding-right:8px}
+  .subj{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:10px;padding:5px 0}
+  .subj .sn{font-size:13.5px;font-weight:800;line-height:1.4}
+  .subj .sb{min-width:0}
+  .subj .st{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}
+  .subj .st b{font-size:13.5px;font-weight:700}
+  .subj .st span{font-size:12px;color:var(--quiet)}
+  .subj p{margin:1px 0 0;font-size:12.5px;color:var(--quiet);line-height:1.5}
+  .subj p b{color:var(--text);font-weight:700}
+  .tt{display:grid;grid-template-columns:86px minmax(0,1fr) auto;gap:8px;align-items:baseline;padding:4px 0;font-size:13px}
+  .tt .t{font-size:12px;color:var(--quiet)}
+  .tt .n{font-weight:600}
+  .tt .q{font-size:12px;color:var(--quiet);text-align:right}
+  .gbar5{display:flex;height:14px;border-radius:99px;overflow:hidden;margin-top:10px}
+  .gbar5 i{display:block;height:100%}
+  .gbar5 i:nth-child(1){background:var(--g1)}
+  .gbar5 i:nth-child(2){background:var(--g2)}
+  .gbar5 i:nth-child(3){background:var(--g3)}
+  .gbar5 i:nth-child(4){background:var(--g4)}
+  .gbar5 i:nth-child(5){background:var(--g5)}
+  .glegend{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:8px}
+  .glegend div{font-size:11px;color:var(--quiet);line-height:1.3;text-align:center}
+  .glegend b{display:block;font-size:12.5px;color:var(--text);font-weight:700}
+
+  /* uni compare */
+  .cmps{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+  .cmp{background:var(--fill);border-radius:14px;padding:12px 14px}
+  .cmph{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .cmph b{font-size:14.5px;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+  .cmph em{font-style:normal;font-size:19px;font-weight:800;letter-spacing:-.03em;line-height:1.1;color:var(--accent);white-space:nowrap}
+  .cmp p{margin:3px 0 0;font-size:12.5px;color:var(--quiet);line-height:1.5}
+  .cmp p b{color:var(--text);font-weight:700}
+
+  .warnbox{background:var(--warn-bg);border-radius:20px;padding:14px 16px}
+  .warnbox h2{font-size:13px;font-weight:800;color:var(--warn);margin:0 0 4px}
+  .warnbox ul{margin:0;padding-left:16px}
+  .warnbox li{font-size:12.5px;line-height:1.55;color:var(--text);margin:2px 0}
+  .warnbox li b{font-weight:700}
+
+  /* roadmap */
+  .rnow{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  .rnow span{font-size:13px;color:var(--quiet)}
+  .rnow b{font-size:22px;font-weight:800;letter-spacing:-.02em}
+  .track{height:6px;border-radius:99px;background:var(--fill);overflow:hidden;margin-top:8px}
+  .track i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .2s ease-out}
+  .rmgroup{padding:0}
+  .rsum{display:block;padding:14px 16px 12px;cursor:pointer;border-radius:20px;transition:background .12s ease-out}
+  .rsum:active{background:var(--fill)}
+  .rhead{display:flex;align-items:center;gap:8px}
+  .rhead h2{font-size:16.5px;font-weight:800;letter-spacing:-.02em;line-height:1.3;flex:1;min-width:0}
+  .rhead .cnt{font-size:12px;font-weight:700;color:var(--quiet);white-space:nowrap}
+  .when{margin:2px 0 0;font-size:12px;color:var(--quiet)}
+  .rsum .track{margin:8px 0 0}
+  .rlist{padding:0 16px 10px}
+  .chk{appearance:none;border:0;background:transparent;width:100%;display:flex;align-items:flex-start;gap:10px;text-align:left;
+    min-height:48px;padding:8px 0;cursor:pointer;border-radius:12px;transition:transform .12s ease-out}
+  .chk:active{transform:scale(.985)}
+  .chk .box{flex:0 0 auto;width:22px;height:22px;border-radius:7px;border:1.5px solid var(--quiet);
+    display:flex;align-items:center;justify-content:center;margin-top:1px;color:transparent;
+    transition:background .12s ease-out,border-color .12s ease-out}
+  .chk .box .glyph{width:16px;height:16px}
+  .chk[aria-checked="true"] .box{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+  .chk .txt{flex:1;min-width:0}
+  .chk .txt b{display:block;font-size:14px;font-weight:700;line-height:1.45}
+  .chk .txt small{display:block;font-size:12px;color:var(--quiet);line-height:1.45;margin-top:1px}
+  .chk[aria-checked="true"] .txt b{color:var(--quiet)}
+
+  .foot{margin-top:22px}
+  .foot p{font-size:11.5px;color:var(--quiet);line-height:1.5;margin:6px 0 0}
+  .foot a{display:inline-block;padding:7px 0;text-decoration:underline;text-underline-offset:3px;color:var(--accent)}
+
+  @media (min-width:700px){
+    .schools{grid-template-columns:1fr 1fr;gap:12px}
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
+  <symbol id="glyph-chevron-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="glyph-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<div class="wrap">
+
+  <header class="head">
+    <p class="stamp">2026.12.28 기준 · 태랑중 2학년 · 공릉동 출발</p>
+    <h1>서윤 진학 노트</h1>
+    <p class="lede">고입 <b>2028</b> · 수능 <b>2030.11</b> · 대입 <b>2031</b></p>
+  </header>
+
+  <div class="tabbar">
+    <nav class="tabs" role="tablist" aria-label="진학 노트 메뉴">
+      <button class="tab" role="tab" id="tab-schools" aria-controls="panel-schools" aria-selected="true" data-tab="schools">학교 비교</button>
+      <button class="tab" role="tab" id="tab-top" aria-controls="panel-top" aria-selected="false" data-tab="top" tabindex="-1">일반고</button>
+      <button class="tab" role="tab" id="tab-csat" aria-controls="panel-csat" aria-selected="false" data-tab="csat" tabindex="-1">바뀐 수능</button>
+      <button class="tab" role="tab" id="tab-uni" aria-controls="panel-uni" aria-selected="false" data-tab="uni" tabindex="-1">대입 정보</button>
+      <button class="tab" role="tab" id="tab-roadmap" aria-controls="panel-roadmap" aria-selected="false" data-tab="roadmap" tabindex="-1">로드맵</button>
+    </nav>
+  </div>
+
+  <main>
+
+  <!-- ══════════ 1. 학교 비교 ══════════ -->
+  <section class="panel" id="panel-schools" role="tabpanel" aria-labelledby="tab-schools">
+
+    <div class="chips" role="group" aria-label="학교 유형 필터">
+      <button class="chip" type="button" aria-pressed="true" data-cat="all">전체</button>
+      <button class="chip" type="button" aria-pressed="false" data-cat="자사고">자사고</button>
+      <button class="chip" type="button" aria-pressed="false" data-cat="외고">외고</button>
+      <button class="chip" type="button" aria-pressed="false" data-cat="특성화고">특성화고</button>
+      <button class="chip" type="button" aria-pressed="false" data-cat="일반고">일반고</button>
+    </div>
+
+    <div class="card tblcard">
+      <h2>한눈에 비교</h2>
+      <table class="tbl" aria-label="학교 한눈에 비교">
+        <colgroup><col style="width:30%"><col style="width:27%"><col style="width:43%"></colgroup>
+        <thead>
+          <tr><th>학교 · 유형</th><th>통학 · 기숙</th><th>핵심</th></tr>
+        </thead>
+        <tbody>
+          <tr data-cat="외고" data-jump="daeil" tabindex="0" role="button" aria-label="대일외고 자세히 보기">
+            <td><b>대일외고</b><span>외고</span></td>
+            <td><b>57분</b><span>기숙 선택</span></td>
+            <td>1.52:1 · 서울대 20명 · 1,064만</td>
+          </tr>
+          <tr data-cat="외고" data-jump="daewon" tabindex="0" role="button" aria-label="대원외고 자세히 보기">
+            <td><b>대원외고</b><span>외고</span></td>
+            <td><b>41분</b><span>기숙 없음</span></td>
+            <td>1.74:1 · 서울대 41명 · 1,034만</td>
+          </tr>
+          <tr data-cat="자사고" data-jump="hana" tabindex="0" role="button" aria-label="하나고 자세히 보기">
+            <td><b>하나고</b><span>자사고 · 전국</span></td>
+            <td><b>전원 기숙</b><span>4인 1실</span></td>
+            <td>2.04:1 · 서울대 28명 · 978만</td>
+          </tr>
+          <tr data-cat="자사고" data-jump="ewha" tabindex="0" role="button" aria-label="이화여고 자세히 보기">
+            <td><b>이화여고</b><span>자사고</span></td>
+            <td><b>59분</b><span>기숙 있음</span></td>
+            <td>1.41:1 · 서울대 13명 · 738만</td>
+          </tr>
+          <tr data-cat="자사고" data-jump="handae" tabindex="0" role="button" aria-label="한대부고 자세히 보기">
+            <td><b>한대부고</b><span>자사고</span></td>
+            <td><b>58분</b><span>기숙 없음</span></td>
+            <td>0.75:1 · 서울대 7명 · 760만</td>
+          </tr>
+          <tr data-cat="자사고" data-jump="sehwa" tabindex="0" role="button" aria-label="세화여고 자세히 보기">
+            <td><b>세화여고</b><span>자사고</span></td>
+            <td><b>68분</b><span>기숙 없음</span></td>
+            <td>1.00:1 · 서울대 18명 · 770만</td>
+          </tr>
+          <tr data-cat="자사고" data-jump="hyundai" tabindex="0" role="button" aria-label="현대고 자세히 보기">
+            <td><b>현대고</b><span>자사고</span></td>
+            <td><b>62분</b><span>기숙 없음</span></td>
+            <td>1.24:1 · 서울대 20명 · 762만</td>
+          </tr>
+          <tr data-cat="특성화고" data-jump="dimigo" tabindex="0" role="button" aria-label="디미고 자세히 보기">
+            <td><b>디미고</b><span>특성화고 · 전기고</span></td>
+            <td><b>전원 기숙</b><span>주말 귀가</span></td>
+            <td>특별 5.2:1 · 일반 3.7:1 · 4년제 85.8%</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="cap">수치는 2027학년도 입학전형 요강 기준(디미고는 확정 요항) · 통학 시간은 공릉동 출발, 평일 08:00 도착(디미고는 주말) · 배지 <b>여고 · 공학</b> = 여학생 지원 가능, <b>남고</b> = 불가. 2028학년도 요강은 2027년 8~9월에 나옵니다.</p>
+    </div>
+
+    <div class="notebox">
+      <h2>지원 규칙 한눈에</h2>
+      <ul>
+        <li>외고·국제고·자사고·하나고 중 <b>1곳만</b> 지원 (중복 불가)</li>
+        <li><b>서울형 자사고 14곳은 내신 없이</b> 추첨·면접 — 한대부고·경희고·신일고는 완전추첨, <b>하나고만</b> 내신 반영</li>
+        <li>외고 1단계 = 중2~3 <b>영어 4개 학기 160점</b> + 출결. 국어·사회는 동점자 처리에만</li>
+        <li><span class="warn">전기고</span> <b>디미고 최종 합격 → 후기고(외고·자사고·일반고) 지원 불가</b> (등록 여부 무관) · 불합격이면 12월 후기고 지원 가능</li>
+        <li>외고·자사고 탈락해도 희망하면 <b>일반고 2단계 지원</b> 가능 (북부학교군 배정)</li>
+      </ul>
+      <p class="cap">여학생 지원 가능 서울 자사고는 5곳 — 하나고 · 이화여고 · 한대부고 · 세화여고 · 현대고. 중계동 근처 자사고(선덕·신일·경희·중앙)는 모두 남고이고, 대광고는 2026년 3월 일반고로 전환됐습니다.</p>
+    </div>
+
+    <h2 class="grp" data-cat="외고">외국어고 <span>2곳</span></h2>
+    <div class="schools">
+
+      <article class="card school" data-cat="외고" data-id="daeil">
+        <details>
+          <summary>
+            <div class="shead"><h2>대일외고</h2><span class="sex co">공학</span><span class="chev" aria-hidden="true"><svg class="glyph"><use href="#glyph-chevron-down"></use></svg></span></div>
+            <p class="sub">외고 · 서울 성북구 정릉 · 정원 내 250명</p>
+            <div class="kpis">
+              <div class="kpi"><b>1.52<small>:1</small></b><em>경쟁률 '27</em></div>
+              <div class="kpi"><b>1,064<small>만</small></b><em>1학년 연 학비</em></div>
+              <div class="kpi"><b>20<small>명</small></b><em>서울대 '26</em></div>
+            </div>
+            <p class="line">대중교통 <b>57분</b> · 9.1km · 기숙사 선택(2학기 294만원)</p>
+          </summary>
+          <div class="det">
+            <h3>입학전형 — 2027학년도 요강</h3>
+            <div class="row"><span class="k">정원</span><span class="v">250명 — 일반 200 · 사회통합 50. 6개 학과: 프랑스어·독일어·중국어·스페인어 각 40, 일본어·러시아어 각 20</span></div>
+            <div class="row"><span class="k">1단계</span><span class="v">중2~3학년 4개 학기 <b>영어 성취도 160점</b>(학기 40점 · A 40 / B 36 / C 32 / D 28 / E 24) + 출결 감점(미인정 결석 1일 −1점, 지각·조퇴·결과 3회 = 1일) → 정원의 1.5배수</span></div>
+            <div class="row"><span class="k">2단계</span><span class="v">1단계 160점 + <b>면접 40점</b>(자기주도학습 30 = 과정 20 + 동기·진로 10, 인성 10) = 200점</span></div>
+            <div class="row"><span class="k">동점자</span><span class="v">3-2 국어·사회 → 3-1 → 2-2 → 2-1 성취도 순 (사회 없으면 역사)</span></div>
+            <div class="row"><span class="k">경쟁률</span><span class="v">2027 일반 1.52:1 · 2026 전체 1.68:1(일반 1.84 · 사회통합 1.08) · 2025 1.56:1</span></div>
+            <h3>학비 · 기숙 · 통학</h3>
+            <div class="row"><span class="k">학비</span><span class="v">2027 입학금 66만원 + 수업료 221.1만원/분기 + 학교운영지원비 28.3만원/분기 → 1학년 연 약 <b>1,064만원</b></span></div>
+            <div class="row"><span class="k">기숙사</span><span class="v"><b>있음(선택)</b> — D-DORM 36실 159명(4인실 27실·6인실 8실), 거리순. 2026학년도 2학기 기숙사비 1·2학년 <b>294만원</b>(2026.9~2027.2, 약 6개월)</span></div>
+            <div class="row"><span class="k">통학</span><span class="v">공릉동에서 <b>대중교통 57분 · 9.1km</b> (1132 → 173 → 1164)<br><a href="https://map.kakao.com/link/by/traffic/공릉동,37.6269,127.0884/대일외고,37.6135,127.0141">카카오맵 대중교통 길찾기</a></span></div>
+            <h3>진학 · 분위기</h3>
+            <div class="row"><span class="k">서울대</span><span class="v">2026학년도 최종 <b>20명</b>(수시 17 · 정시 3) · 2025학년도 28명</span></div>
+            <div class="row"><span class="k">특징</span><span class="v">수시(학종) 중심. 1단계가 영어 내신이라 영어가 강한 학생이 모이고, 기숙사로 먼 거리 학생도 받습니다.</span></div>
+            <h3>블로그 · 커뮤니티 평가 <span style="font-weight:400">(개인 의견)</span></h3>
+            <ul>
+              <li>"전통 있는 강북의 자존심" — 급식·교복 만족도가 높고, 기숙사는 수면·자습 시간이 늘어 유리하다는 반응</li>
+              <li>내신 경쟁이 치열해 "외국어를 좋아해야 버틴다"는 말이 많음. 기숙사는 룸메이트·방 배정에 따라 불편할 수 있음</li>
+            </ul>
+            <p class="src">출처: 네이버 블로그·스터디홀릭·82cook 후기 요약(개인 의견) · 학교 신입학 공지</p>
+            <div class="dlinks">
+              <a href="https://www.daeil.or.kr/">대일외고 홈페이지</a>
+              <a href="https://www.daeil.or.kr/?act=board.list&amp;code=122813">신입학 공지</a>
+              <a href="https://place.map.kakao.com/21305009">카카오맵 장소</a>
+            </div>
+          </div>
+        </details>
+      </article>
+
+      <article class="card school" data-cat="외고" data-id="daewon">
+        <details>
+          <summary>
+            <div class="shead"><h2>대원외고</h2><span class="sex co">공학</span><span class="chev" aria-hidden="true"><svg class="glyph"><use href="#glyph-chevron-down"></use></svg></span></div>
+            <p class="sub">외고 · 서울 광진구 중곡 · 정원 내 250명</p>
+            <div class="kpis">
+              <div class="kpi"><b>1.74<small>:1</small></b><em>경쟁률 '27</em></div>
+              <div class="kpi"><b>1,034<small>만</small></b><em>1학년 연 학비</em></div>
+              <div class="kpi"><b>41<small>명</small></b><em>서울대 '26</em></div>
+            </div>
+            <p class="line">대중교통 <b>41분</b> · 8.7km · 기숙사 없음 · 스쿨버스 월 20.5만원</p>
+          </summary>
+          <div class="det">
+            <h3>입학전형 — 2027학년도 요강</h3>
+            <div class="row"><span class="k">정원</span><span class="v">250명 — 일반 200 · 사회통합 50. 5개 학과 각 40명: 독일어·프랑스어·스페인어·일본어·중국어</span></div>
+            <div class="row"><span class="k">1단계</span><span class="v">중2~3학년 4개 학기 <b>영어 성취도 160점</b> + 출결 감점(미인정 결석 1일 −1점) → 정원의 1.5배수. 동점자는 3-2 국어·사회 순</span></div>
+            <div class="row"><span class="k">2단계</span><span class="v">1단계 160점 + <b>면접 40점</b>(자기주도학습 30 + 인성 10) = 200점</span></div>
+            <div class="row"><span class="k">경쟁률</span><span class="v">2027 일반 1.74:1(사회통합 1.16 — 서울 외고 최고) · 2026 전체 1.62:1(일반 1.82 · 사회통합 0.82)</span></div>
+            <h3>학비 · 기숙 · 통학</h3>
+            <div class="row"><span class="k">학비</span><span class="v">2027 입학금 66만원 + 수업료 214.5만원/분기 + 학교운영지원비 27.6만원/분기 → 1학년 연 약 <b>1,034만원</b></span></div>
+            <div class="row"><span class="k">기숙사</span><span class="v"><b>없음</b> — 교내 기숙사 없음(학교 옆 사설 기숙사 있음). 스쿨버스 운영: 월 약 20.5만원(1·2학년 연 246만원)</span></div>
+            <div class="row"><span class="k">통학</span><span class="v">공릉동에서 <b>대중교통 41분 · 8.7km</b> (1132 → 7호선 태릉입구→중곡)<br><a href="https://map.kakao.com/link/by/traffic/공릉동,37.6269,127.0884/대원외고,37.5637,127.0891">카카오맵 대중교통 길찾기</a></span></div>
+            <h3>진학 · 분위기</h3>
+            <div class="row"><span class="k">서울대</span><span class="v">2026학년도 최종 <b>41명</b>(수시 28 · 정시 13) — 외고 1위, 전국 4위 · 2025학년도 52명(전국 2위)</span></div>
+            <div class="row"><span class="k">특징</span><span class="v">문과 최상위. 서울대 수시 최초 합격 28명은 전국 공동 1위 수준</span></div>
+            <h3>블로그 · 커뮤니티 평가 <span style="font-weight:400">(개인 의견)</span></h3>
+            <ul>
+              <li>"문과 최상위 학교" — 선후배가 서로 챙기는 문화(축제 FOLA), 대입 면접 도움을 주는 졸업생 전통</li>
+              <li>내신 경쟁이 매우 치열하고 야자 후 22시 30분 귀가. 외국어 수업 비중이 커서 "외국어를 좋아하고 문과 성향이면" 잘 맞는다는 후기</li>
+            </ul>
+            <p class="src">출처: 브런치·네이버 블로그·82cook·스터디홀릭 후기 요약(개인 의견)</p>
+            <div class="dlinks">
+              <a href="https://www.hischool.go.kr/school/view.do?idx=1403">대원외고 학교정보 · 2027 요강 (고입정보포털)</a>
+              <a href="https://place.map.kakao.com/8292616">카카오맵 장소</a>
+            </div>
+          </div>
+        </details>
+      </article>
+
+    </div>
+
+    <h2 class="grp" data-cat="자사고">자사고 <span>5곳 · 여학생 지원 가능</span></h2>
+    <div class="schools">
+
+      <article class="card school" data-cat="자사고" data-id="hana">
+        <details>
+          <summary>
+            <div class="shead"><h2>하나고</h2><span class="sex co">공학</span><span class="chev" aria-hidden="true"><svg class="glyph"><use href="#glyph-chevron-down"></use></svg></span></div>
+            <p class="sub">전국단위 자사고 · 서울 은평구 진관 · 정원 내 200명</p>
+            <div class="kpis">
+              <div class="kpi"><b>2.04<small>:1</small></b><em>경쟁률 '27</em></div>
+              <div class="kpi"><b>978<small>만</small></b><em>1학년 연 학비</em></div>
+              <div class="kpi"><b>28<small>명</small></b><em>서울대 '26</em></div>
+            </div>
+            <p class="line">기숙사 <b>전원</b>(4인 1실) · 통학 없음 · 참고 대중교통 92분 · 23.1km</p>
+          </summary>
+          <div class="det">
+            <h3>입학전형 — 2027학년도 요강</h3>
+            <div class="row"><span class="k">정원</span><span class="v">정원 내 200명(일반 160: 남 80 · 여 80 / 사회통합 40) + 정원 외 10명. 강남·서초·송파 거주자는 정원의 20%(40명) 이내</span></div>
+            <div class="row"><span class="k">1단계</span><span class="v"><b>교과 40점</b>(중2~3 국어·사회/역사·수학·과학·영어 성취도, 과목 가중치 · 3학년 가중치↑) + 출결 감점(미인정 결석 1일 −0.1점) → 정원의 1.5~2배수</span></div>
+            <div class="row"><span class="k">2단계</span><span class="v">서류평가 20점 + <b>면접 40점</b> + 체력검사(기준 미달 시 −6점)</span></div>
+            <div class="row"><span class="k">경쟁률</span><span class="v">2027 일반 2.04:1 · 사회통합 1.30:1 · 2026 일반 2.96:1(여 3.23 · 남 2.69)</span></div>
+            <h3>학비 · 기숙 · 통학</h3>
+            <div class="row"><span class="k">학비</span><span class="v">2027 입학금 10만원 + 수업료 888만원 + 학교운영지원비 80만원 = <b>978만원</b>. 기숙사비·급식·방과후까지 연간 소요 약 <b>1,500만원대</b>(학교 FAQ)</span></div>
+            <div class="row"><span class="k">기숙사</span><span class="v"><b>전원 기숙사</b>(4인 1실, 한 달에 한 번 외출). 기숙사비는 따로 공개된 금액이 없고 연간 소요 비용에 포함 안내</span></div>
+            <div class="row"><span class="k">통학</span><span class="v">통학 없음(전원 기숙). 참고로 공릉동에서 대중교통 92분 · 23.1km<br><a href="https://map.kakao.com/link/by/traffic/공릉동,37.6269,127.0884/하나고,37.6416,126.9370">카카오맵 대중교통 길찾기</a></span></div>
+            <h3>진학 · 분위기</h3>
+            <div class="row"><span class="k">서울대</span><span class="v">2026학년도 최종 <b>28명</b>(수시 22 · 정시 6) · 2025학년도 37명 — 고3이 199명으로 적은 인원</span></div>
+            <h3>블로그 · 커뮤니티 평가 <span style="font-weight:400">(개인 의견)</span></h3>
+            <ul>
+              <li>자기주도형·학업 최상위. 꼬리에 꼬리를 무는 질문(압박 면접)이 유명하고, 첫 학기에 성적 충격을 받는 학생이 많다는 후기</li>
+              <li>4인 1실 기숙사(룸메이트·불빛 문제), 학원을 다니기 어려운 구조, 1인2기(예술·체육) 활동이 특징</li>
+            </ul>
+            <p class="src">출처: 브런치·스터디홀릭·네이버 블로그 후기 요약(개인 의견)</p>
+            <div class="dlinks">
+              <a href="https://www.hana.hs.kr/">하나고 홈페이지</a>
+              <a href="https://hana.hs.kr/admission/noticeList.do">입학 공지</a>
+              <a href="https://place.map.kakao.com/11828365">카카오맵 장소</a>
+            </div>
+          </div>
+        </details>
+      </article>
+
+      <article class="card school" data-cat="자사고" data-id="ewha">
+        <details>
+          <summary>
+            <div class="shead"><h2>이화여고</h2><span class="sex yeo">여고</span><span class="chev" aria-hidden="true"><svg class="glyph"><use href="#glyph-chevron-down"></use></svg></span></div>
+            <p class="sub">자사고 · 서울 중구 정동 · 정원 내 420명</p>
+            <div class="kpis">
+              <div class="kpi"><b>1.41<small>:1</small></b><em>경쟁률 '27</em></div>
+              <div class="kpi"><b>738<small>만</small></b><em>1학년 연 학비</em></div>
+              <div class="kpi"><b>13<small>명</small></b><em>서울대 '26</em></div>
+            </div>
+            <p class="line">대중교통 <b>59분</b> · 14.8km · 기숙사 있음(월 34.2만원)</p>
+          </summary>
+          <div class="det">
+            <h3>입학전형 — 2027학년도 요강 (서울형 자사고)</h3>
+            <div class="row"><span class="k">정원</span><span class="v">정원 내 420명(일반 336 · 사회통합 84) + 정원 외 20명</span></div>
+            <div class="row"><span class="k">전형</span><span class="v"><b>내신을 보지 않습니다.</b> 2027 일반 지원율 120~150% 구간 → 추첨 없이 <b>면접 100점</b>. 150% 초과면 정원의 1.5배수 추첨 후 면접. 100% 이하면 전원 합격, 120% 이하면 추첨</span></div>
+            <div class="row"><span class="k">자소서</span><span class="v">1,200자 이내 — 자기주도학습 영역과 인성 영역</span></div>
+            <div class="row"><span class="k">경쟁률</span><span class="v">2027 일반 1.41:1(서울 자사고 최고) · 전체 1.30:1 · 2026 일반 1.61 · 사회통합 0.79</span></div>
+            <h3>학비 · 기숙 · 통학</h3>
+            <div class="row"><span class="k">학비</span><span class="v">2027 입학금 20만원 + 수업료 168.9만원/분기 + 학교운영지원비 10.5만원/분기 → 1학년 연 약 <b>738만원</b></span></div>
+            <div class="row"><span class="k">기숙사</span><span class="v"><b>있음(신청)</b> — 월 <b>342,000원</b> · 조식·석식비 별도 (2026학년도 기준)</span></div>
+            <div class="row"><span class="k">통학</span><span class="v">공릉동에서 <b>대중교통 59분 · 14.8km</b> (1132 → 1호선)<br><a href="https://map.kakao.com/link/by/traffic/공릉동,37.6269,127.0884/이화여고,37.5657,126.9712">카카오맵 대중교통 길찾기</a></span></div>
+            <h3>진학 · 분위기</h3>
+            <div class="row"><span class="k">서울대</span><span class="v">2026학년도 <b>13명</b>(수시 9) · 의대 13명 · 2025학년도 서울대 8명 — 수시 중심</span></div>
+            <h3>블로그 · 커뮤니티 평가 <span style="font-weight:400">(개인 의견)</span></h3>
+            <ul>
+              <li>교정·분위기가 좋고, 내신형 모범생이 유리하다는 후기. 내신 따기가 힘들어 선행이 권장됨</li>
+              <li>수시·학종 중심(정시 실적은 약한 편), 학원을 다니지 않는 학생도 많다는 반응</li>
+            </ul>
+            <p class="src">출처: 스터디홀릭·티스토리·네이버 블로그 후기 요약(개인 의견)</p>
+            <div class="dlinks">
+              <a href="https://www.ewha.hs.kr/">이화여고 홈페이지</a>
+              <a href="https://www.ewha.hs.kr/bbs/board.php?bo_table=0202">신입학 안내</a>
+              <a href="https://place.map.kakao.com/9342900">카카오맵 장소</a>
+            </div>
+          </div>
+        </details>
+      </article>
+
+      <article class="card school" data-cat="자사고" data-id="handae">
+        <details>
+          <summary>
+            <div class="shead"><h2>한대부고</h2><span class="sex co">공학</span><span class="chev" aria-hidden="true"><svg class="glyph"><use href="#glyph-chevron-down"></use></svg></span></div>
+            <p class="sub">자사고 · 서울 성동구 사근동 · 정원 내 385명</p>
+            <div class="kpis">
+              <div class="kpi"><b>0.75<small>:1</small></b><em>경쟁률 '27</em></div>
+              <div class="kpi"><b>760<small>만</small></b><em>1학년 연 학비</em></div>
+              <div class="kpi"><b>7<small>명</small></b><em>서울대 '26</em></div>
+            </div>
+            <p class="line">대중교통 <b>58분</b> · 12.1km · 기숙사 없음</p>
+          </summary>
+          <div class="det">
+            <h3>입학전형 — 2027학년도 요강 (서울형 자사고)</h3>
+            <div class="row"><span class="k">정원</span><span class="v">정원 내 385명(일반 308 · 사회통합 77)</span></div>
+            <div class="row"><span class="k">전형</span><span class="v"><b>완전추첨 — 면접 없음.</b> 지원율이 100% 이하면 전원 합격. (2027학년도부터 경희고도 완전추첨)</span></div>
+            <div class="row"><span class="k">경쟁률</span><span class="v">2027 일반 0.75:1(미달) · 2026 1.31:1</span></div>
+            <h3>학비 · 기숙 · 통학</h3>
+            <div class="row"><span class="k">학비</span><span class="v">2026 입학금 15만원 + 수업료 145.3만원/분기 + 학교운영지원비 41.0만원/분기 → 1학년 연 약 <b>760만원</b></span></div>
+            <div class="row"><span class="k">기숙사</span><span class="v"><b>없음</b> — 2015년까지 운영 후 폐지. 2026 서울시교육청 기숙사 운영 현황에도 없음</span></div>
+            <div class="row"><span class="k">통학</span><span class="v">공릉동에서 <b>대중교통 58분 · 12.1km</b> (202 → 121)<br><a href="https://map.kakao.com/link/by/traffic/공릉동,37.6269,127.0884/한대부고,37.5619,127.0423">카카오맵 대중교통 길찾기</a></span></div>
+            <h3>진학 · 분위기</h3>
+            <div class="row"><span class="k">서울대</span><span class="v">2026학년도 <b>7명</b> · 2025학년도 서울대 6명 · 의치한약 19명 · 고려대 40명 · 한양대 37명</span></div>
+            <div class="row"><span class="k">남녀</span><span class="v">공학 — 2026 공시 남 168명 · 여 848명으로 여학생이 대부분</span></div>
+            <h3>블로그 · 커뮤니티 평가 <span style="font-weight:400">(개인 의견)</span></h3>
+            <ul>
+              <li>완전추첨이라 내신 부담 없이 도전할 수 있다는 점이 가장 큼</li>
+              <li>"비싼 값하는 자사고", "학생 의지에 따른 학교"라는 후기 — 입학 후 자기 관리가 중요</li>
+            </ul>
+            <p class="src">출처: 스터디홀릭 후기·지역내일 고교탐방 요약(개인 의견)</p>
+            <div class="dlinks">
+              <a href="https://hanyang-u.hs.kr/">한대부고 홈페이지</a>
+              <a href="https://place.map.kakao.com/8136426">카카오맵 장소</a>
+            </div>
+          </div>
+        </details>
+      </article>
+
+      <article class="card school" data-cat="자사고" data-id="sehwa">
+        <details>
+          <summary>
+            <div class="shead"><h2>세화여고</h2><span class="sex yeo">여고</span><span class="chev" aria-hidden="true"><svg class="glyph"><use href="#glyph-chevron-down"></use></svg></span></div>
+            <p class="sub">자사고 · 서울 서초구 반포 · 정원 내 420명</p>
+            <div class="kpis">
+              <div class="kpi"><b>1.00<small>:1</small></b><em>경쟁률 '27</em></div>
+              <div class="kpi"><b>770<small>만</small></b><em>1학년 연 학비</em></div>
+              <div class="kpi"><b>18<small>명</small></b><em>서울대 '26</em></div>
+            </div>
+            <p class="line">대중교통 <b>68분</b> · 20.4km · 기숙사 없음</p>
+          </summary>
+          <div class="det">
+            <h3>입학전형 — 2027학년도 요강 (서울형 자사고)</h3>
+            <div class="row"><span class="k">전형</span><span class="v">서울형 자사고, 내신 미반영. 2027 일반 100~120% 구간 → <b>면접 없이 추첨</b>. 일반 331 · 체육특기자 5 · 사회통합 84</span></div>
+            <div class="row"><span class="k">학비</span><span class="v">2027 입학금 25만원 + 수업료 176.3만원/분기 + 운영 10만원/분기 → 약 <b>770만원</b></span></div>
+            <div class="row"><span class="k">기숙사</span><span class="v"><b>없음</b> — 2026 기숙사 현황에는 학생선수만, 학교 FAQ에 기숙사·스쿨버스 미운영</span></div>
+            <div class="row"><span class="k">통학</span><span class="v">공릉동에서 <b>대중교통 68분 · 20.4km</b> (1132 → 7호선 → 360)<br><a href="https://map.kakao.com/link/by/traffic/공릉동,37.6269,127.0884/세화여고,37.5022,126.9933">카카오맵 대중교통 길찾기</a></span></div>
+            <div class="row"><span class="k">진학</span><span class="v">서울대 2026 <b>18명</b>(수시 6 · 정시 12)</span></div>
+            <div class="row"><span class="k">평가</span><span class="v">"세화여자과학고"라 불릴 만큼 수·과학 진도가 빠르고 내신이 힘들다는 후기. 정시가 강한 학교</span></div>
+            <div class="dlinks">
+              <a href="https://sehwags.sen.hs.kr/">세화여고 홈페이지</a>
+              <a href="https://place.map.kakao.com/26985033">카카오맵 장소</a>
+            </div>
+          </div>
+        </details>
+      </article>
+
+      <article class="card school" data-cat="자사고" data-id="hyundai">
+        <details>
+          <summary>
+            <div class="shead"><h2>현대고</h2><span class="sex co">공학</span><span class="chev" aria-hidden="true"><svg class="glyph"><use href="#glyph-chevron-down"></use></svg></span></div>
+            <p class="sub">자사고 · 서울 강남구 압구정 · 정원 내 420명</p>
+            <div class="kpis">
+              <div class="kpi"><b>1.24<small>:1</small></b><em>경쟁률 '27</em></div>
+              <div class="kpi"><b>762<small>만</small></b><em>1학년 연 학비</em></div>
+              <div class="kpi"><b>20<small>명</small></b><em>서울대 '26</em></div>
+            </div>
+            <p class="line">대중교통 <b>62분</b> · 16.3km · 기숙사 없음</p>
+          </summary>
+          <div class="det">
+            <h3>입학전형 — 2027학년도 요강 (서울형 자사고)</h3>
+            <div class="row"><span class="k">전형</span><span class="v">서울형 자사고, 내신 미반영. 2027 일반 1.24:1 → <b>면접</b>. 일반 남 112 · 여 224, 사회통합 84</span></div>
+            <div class="row"><span class="k">학비</span><span class="v">2027 입학금 15만원 + 수업료 연 684만원 + 운영 48만원 = 약 <b>762만원</b></span></div>
+            <div class="row"><span class="k">기숙사</span><span class="v"><b>없음</b> — 2026 서울시교육청 기숙사 운영 현황 미포함</span></div>
+            <div class="row"><span class="k">통학</span><span class="v">공릉동에서 <b>대중교통 62분 · 16.3km</b> (1132 → 6호선 → 3호선)<br><a href="https://map.kakao.com/link/by/traffic/공릉동,37.6269,127.0884/현대고,37.5255,127.0224">카카오맵 대중교통 길찾기</a></span></div>
+            <div class="row"><span class="k">진학</span><span class="v">서울대 2026 <b>20명</b> · 2025 18명</span></div>
+            <div class="dlinks">
+              <a href="https://www.hyundai.hs.kr/">현대고 홈페이지</a>
+              <a href="https://place.map.kakao.com/7933944">카카오맵 장소</a>
+            </div>
+          </div>
+        </details>
+      </article>
+
+    </div>
+
+    <h2 class="grp" data-cat="특성화고">특성화고 <span>전국 단위 모집 · 전기고</span></h2>
+    <div class="schools">
+
+      <article class="card school" data-cat="특성화고" data-id="dimigo">
+        <details>
+          <summary>
+            <div class="shead"><h2>디미고</h2><span class="sex co">공학</span><span class="chev" aria-hidden="true"><svg class="glyph"><use href="#glyph-chevron-down"></use></svg></span></div>
+            <p class="sub">한국디지털미디어고 · IT 특성화고 · 경기 안산 · 정원 내 174명</p>
+            <div class="kpis">
+              <div class="kpi"><b>5.2<small>:1</small></b><em>특별 경쟁률 '26</em></div>
+              <div class="kpi"><b>3.7<small>:1</small></b><em>일반 경쟁률 '26</em></div>
+              <div class="kpi"><b>85.8<small>%</small></b><em>4년제 진학률 '26</em></div>
+            </div>
+            <p class="line">기숙사 <b>전원</b> · <b>전기고</b> · 주말 대중교통 2시간 15분~3시간 (58~65km)</p>
+          </summary>
+          <div class="det">
+            <h3>입학전형 — 2027학년도 확정 요항</h3>
+            <div class="row"><span class="k">정원</span><span class="v"><b>정원 내 174명</b> — 해킹방어과 58(특별 18·일반 40) · 웹프로그래밍과 58(18·40) · 디지털콘텐츠과 29(8·21) · e-비즈니스과 29(8·21). <b>2지망까지 지원, 1지망 우선</b></span></div>
+            <div class="row"><span class="k">특별</span><span class="v"><b>진로적성 특별전형 52명</b> — 1단계 교과 60 + 학생부종합 20 + 활동증빙 60 + 자기소개서 20 / 2단계 <b>심층면접 40</b> (대회입상·창업특기·자기추천) → 총 200점</span></div>
+            <div class="row"><span class="k">일반</span><span class="v"><b>일반전형 122명</b> — 1단계 교과 120 + 학생부종합 20(정원의 2배수) / 2단계 <b>소질·적성검사 40</b>(중학교 수준 약 30문항 · 50분) + <b>면접 20</b> → 총 200점</span></div>
+            <div class="row"><span class="k">경쟁률</span><span class="v">2026학년도 공식 — 특별 <b>5.2:1</b>(270명 지원 / 52명) · 일반 <b>3.7:1</b>(449명 / 122명)</span></div>
+            <div class="row"><span class="k">2028 예고</span><span class="v"><b>서윤이가 치르는 해</b> — 2027 일반전형 교과는 국·영·수만 반영하지만, <b>2028학년도부터 사회·과학을 더한 5개 교과</b> 반영 예고. 2028 확정 요항은 2027년 가을에 확인 필수</span></div>
+            <div class="row"><span class="k">일정</span><span class="v">2027학년도 기준 특별 원서 11.3~5 → 발표 11.11 · 일반 원서 11.12~13 → 발표 11.20. 특별 불합격 시 9일 뒤 일반전형 재지원 가능(날짜상, 원서 새로 접수)</span></div>
+            <div class="row"><span class="k">주의</span><span class="v"><b>전기고</b> — 디미고에 최종 합격하면 서울 외고·자사고·일반고(후기고) 지원 불가(등록 여부 무관). 외고·자사고와 함께 고민 중이면 지원 순서를 잘 정해야 합니다</span></div>
+            <h3>기숙사 · 통학</h3>
+            <div class="row"><span class="k">기숙사</span><span class="v"><b>전교생 생활관</b> — 2026 공시 재실 526명. 평일 상주, 주말 귀가</span></div>
+            <div class="row"><span class="k">통학</span><span class="v">공릉동에서 <b>대중교통 약 2시간 15분~3시간 · 58~65km</b> — 주말 기준 조회값(토 09:24 출발 161분 · 일 17:06 출발 167분 · 평일 낮 136분)<br><a href="https://map.kakao.com/link/by/traffic/공릉동,37.6269,127.0884/한국디지털미디어고등학교,37.3418,126.8316">카카오맵 대중교통 길찾기</a></span></div>
+            <h3>진학 실적 · 분위기</h3>
+            <div class="row"><span class="k">진학률</span><span class="v">2026학년도 최종 등록 기준 4년제 진학률 <b>85.8%</b>(190명 중 163명 · 전문대 3명 · 취업 11명) — 진학 중심 특성화고 (2025.11 학교알리미 공시)</span></div>
+            <div class="row"><span class="k">주요대</span><span class="v">최종 등록 179명 중 서울 주요대·과기원 <b>137명</b> — 서울대 8 · KAIST/POSTECH 2 · 연세대 16 · 고려대 18 · 한양대 28 · 경희대 24 · 서울시립대 13 · 중앙대 10 · 이화여대 9 · 서강대 5 · 성균관대 4</span></div>
+            <div class="row"><span class="k">정시</span><span class="v">졸업생 정시 비중 <b>86~93%</b> — 내신보다 수능으로 가는 학교. 내신 없이 수능만으로 가는 <b>특성화고교 졸업자 특별전형</b>은 ‘대입 정보’ 탭에 정리</span></div>
+            <p class="src">출처: 디미고 2027학년도 신입생 입학전형요항(경기도교육청 승인 확정안) · 2026학년도 원서모집 종료 공지 · 2025.11 학교알리미 공시(진학) · Google 지도 경로 조회(2026-12-28)</p>
+            <div class="dlinks">
+              <a href="https://dimigo-h.goeas.kr/">디미고 홈페이지</a>
+              <a href="https://dimigo-h.goeas.kr/dimigo-h/cm/cntnts/cntntsView.do?mi=13632&amp;cntntsId=1889">신입생전형요항</a>
+              <a href="https://dimigo-h.goeas.kr/dimigo-h/na/ntt/selectNttList.do?mi=13631&amp;bbsId=6915">입학공지사항</a>
+              <a href="https://place.map.kakao.com/11208516">카카오맵 장소</a>
+            </div>
+          </div>
+        </details>
+      </article>
+
+    </div>
+
+    <div class="card">
+      <details>
+        <summary class="ds"><div class="dshead"><h2>헷갈리기 쉬운 학교</h2><span class="chev" aria-hidden="true"><svg class="glyph"><use href="#glyph-chevron-down"></use></svg></span></div></summary>
+        <div class="det">
+          <div class="row"><span class="k">인근 남고</span><span class="v">선덕고 <span class="sex nam">남고</span> · 경희고 <span class="sex nam">남고</span> · 신일고 <span class="sex nam">남고</span> · 중앙고 <span class="sex nam">남고</span> — 모두 남고라 서윤이 지원 불가. (선덕고 2027 일반 1.13:1·추첨, 경희고·신일고는 완전추첨)</span></div>
+          <div class="row"><span class="k">일반고 전환</span><span class="v">대광고·이대부고·숭문고·장훈고·한가람고·동성고는 <b>2026년 3월 기준 서울 자사고 15곳에 없습니다</b> — 일반고로 전환됐어요. <a href="https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=316&amp;boardSeq=106337&amp;lev=0">교육부 2026.3.1 현황</a></span></div>
+        </div>
+      </details>
+    </div>
+
+  </section>
+
+  <!-- ══════════ 2. 일반고 · 명문고 ══════════ -->
+  <section class="panel" id="panel-top" role="tabpanel" aria-labelledby="tab-top" hidden>
+
+    <p class="cap">출발지 <b>공릉동(노원구)</b> · 대중교통은 평일 08:00 도착 기준 · 배지 <b>여고 · 공학</b> = 여학생 지원 가능, <b>남고</b> = 불가</p>
+
+    <h2 class="grp">공릉 일반고 <span>북부학교군 · 노원구 · 도봉구</span></h2>
+
+    <div class="card">
+      <h2>노원구 여고·공학 12곳</h2>
+      <p class="cap">서울시교육청 북부학교군(노원구·도봉구) 교육감 배정 일반고 + 공릉동 학교장 선발 일반고(한국삼육고). 4년제 진학률은 최근 학교알리미 공시 기준입니다.</p>
+      <div class="kpis" style="margin-top:10px">
+        <div class="kpi"><b>50.2<small>%</small></b><em>노원구 일반고 4년제 진학률 중앙값</em></div>
+        <div class="kpi"><b>15.7<small>%</small></b><em>태랑중 특목·자사 진학률 (2025)</em></div>
+        <div class="kpi"><b>12<small>곳</small></b><em>노원구 여고·공학</em></div>
+      </div>
+
+      <div class="grow">
+        <div>
+          <div class="gname"><b>한국삼육고</b><span class="sex co">공학</span></div>
+          <div class="gmeta">공릉동 · <strong>학교장 선발</strong> · 대중교통 26분 · 2.9km · 기숙사 있음</div>
+          <div class="gbar"><i style="width:96%"></i></div>
+        </div>
+        <div class="gp"><b>67.3</b><small>%</small><em>4년제</em></div>
+      </div>
+      <div class="grow">
+        <div>
+          <div class="gname"><b>상명고</b><span class="sex co">공학</span></div>
+          <div class="gmeta">중계동 · 대중교통 23분 · 3.9km</div>
+          <div class="gbar"><i style="width:76%"></i></div>
+        </div>
+        <div class="gp"><b>53.3</b><small>%</small><em>4년제</em></div>
+      </div>
+      <div class="grow">
+        <div>
+          <div class="gname"><b>수락고</b><span class="sex co">공학</span></div>
+          <div class="gmeta">상계동 · 자공고 · 대중교통 52분 · 8.5km</div>
+          <div class="gbar"><i style="width:74%"></i></div>
+        </div>
+        <div class="gp"><b>51.8</b><small>%</small><em>4년제</em></div>
+      </div>
+      <div class="grow">
+        <div>
+          <div class="gname"><b>노원고</b><span class="sex co">공학</span></div>
+          <div class="gmeta">상계동 · 대중교통 46분 · 6.3km</div>
+          <div class="gbar"><i style="width:73%"></i></div>
+        </div>
+        <div class="gp"><b>51.4</b><small>%</small><em>4년제</em></div>
+      </div>
+      <div class="grow">
+        <div>
+          <div class="gname"><b>대진여고</b><span class="sex yeo">여고</span></div>
+          <div class="gmeta">중계동 · 대중교통 27분 · 3.9km</div>
+          <div class="gbar"><i style="width:72%"></i></div>
+        </div>
+        <div class="gp"><b>50.2</b><small>%</small><em>4년제</em></div>
+      </div>
+      <div class="grow">
+        <div>
+          <div class="gname"><b>월계고</b><span class="sex co">공학</span></div>
+          <div class="gmeta">월계동 · 대중교통 43분 · 6.4km</div>
+          <div class="gbar"><i style="width:71%"></i></div>
+        </div>
+        <div class="gp"><b>50.0</b><small>%</small><em>4년제</em></div>
+      </div>
+      <div class="grow">
+        <div>
+          <div class="gname"><b>불암고</b><span class="sex co">공학</span></div>
+          <div class="gmeta">중계동 · 대중교통 29분 · 3.7km</div>
+          <div class="gbar"><i style="width:68%"></i></div>
+        </div>
+        <div class="gp"><b>47.6</b><small>%</small><em>4년제</em></div>
+      </div>
+      <div class="grow">
+        <div>
+          <div class="gname"><b>청원여고</b><span class="sex yeo">여고</span></div>
+          <div class="gmeta">상계동 · 대중교통 43분 · 7.4km</div>
+          <div class="gbar"><i style="width:66%"></i></div>
+        </div>
+        <div class="gp"><b>46.4</b><small>%</small><em>4년제</em></div>
+      </div>
+      <div class="grow">
+        <div>
+          <div class="gname"><b>용화여고</b><span class="sex yeo">여고</span></div>
+          <div class="gmeta">상계동 · 대중교통 35분 · 5.5km</div>
+          <div class="gbar"><i style="width:65%"></i></div>
+        </div>
+        <div class="gp"><b>45.7</b><small>%</small><em>4년제</em></div>
+      </div>
+      <div class="grow">
+        <div>
+          <div class="gname"><b>염광고</b><span class="sex co">공학</span></div>
+          <div class="gmeta">월계동 · 대중교통 40분 · 5.8km</div>
+          <div class="gbar"><i style="width:62%"></i></div>
+        </div>
+        <div class="gp"><b>43.5</b><small>%</small><em>4년제</em></div>
+      </div>
+      <div class="grow">
+        <div>
+          <div class="gname"><b>혜성여고</b><span class="sex yeo">여고</span></div>
+          <div class="gmeta">하계동 · 대중교통 19분 · 2.6km</div>
+          <div class="gbar"><i style="width:62%"></i></div>
+        </div>
+        <div class="gp"><b>43.2</b><small>%</small><em>4년제</em></div>
+      </div>
+      <div class="grow">
+        <div>
+          <div class="gname"><b>영신여고</b><span class="sex yeo">여고</span></div>
+          <div class="gmeta">중계동 · 대중교통 35분 · 4.2km</div>
+          <div class="gbar"><i style="width:60%"></i></div>
+        </div>
+        <div class="gp"><b>41.9</b><small>%</small><em>4년제</em></div>
+      </div>
+      <p class="src">막대 길이 = 4년제 진학률(70%를 가득 찬 길이로 계산). 한국삼육고는 공릉동 학교장 선발(자기주도학습전형), 수락고는 자율형 공립고.</p>
+    </div>
+
+    <div class="card">
+      <details>
+        <summary class="ds"><div class="dshead"><h2>도봉구 인접 · 배정 방식</h2><span class="chev" aria-hidden="true"><svg class="glyph"><use href="#glyph-chevron-down"></use></svg></span></div></summary>
+        <div class="det">
+          <div class="row"><span class="k">도봉구</span><span class="v">정의여고 <span class="sex yeo">여고</span> · 창동고 <span class="sex co">공학</span> · 효문고 <span class="sex co">공학</span> · 자운고 <span class="sex co">공학</span> · 누원고 <span class="sex co">공학</span> — 같은 북부학교군. 정의여고는 공릉동에서 대중교통 53분 · 9.1km</span></div>
+          <div class="row"><span class="k">배정</span><span class="v">교육감 선발 일반고는 거주지 학교군(북부: 노원·도봉) 안에서 지망·추첨으로 배정. 외고·자사고 지원자도 희망하면 일반고 2단계 지원 가능</span></div>
+          <div class="row"><span class="k">남고 참고</span><span class="v">노원구 남고 5곳 — 청원고 · 서라벌고 · 대진고 · 재현고 · 상계고 <span class="sex nam">남고</span> (여학생 지원 불가, 참고만)</span></div>
+          <p class="src">출처: 서울시교육청 하이인포 북부학교군 · 2027학년도 서울 고입전형 안내</p>
+          <div class="dlinks">
+            <a href="https://hinfo.sen.go.kr/school/schoolDetail.do?hakgoon=04">하이인포 북부학교군</a>
+            <a href="https://map.kakao.com/link/by/traffic/공릉동,37.6269,127.0884/대진여고,37.6462,127.0671">카카오맵 대진여고 길찾기</a>
+            <a href="https://map.kakao.com/link/by/traffic/공릉동,37.6269,127.0884/한국삼육고,37.6405,127.1085">카카오맵 한국삼육고 길찾기</a>
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <h2 class="grp">서울 명문고 <span>2026학년도 서울대 최종 합격자 수</span></h2>
+
+    <p class="cap">기준: 베리타스알파 2026학년도 서울대 최종 합격(수시+정시+추가합격, 재수생 포함, 영재학교·예술고 제외). 등록자 수와는 다릅니다. <b>여고 · 공학</b> = 여학생 지원 가능, <b>남고</b> = 불가.</p>
+
+    <div class="card">
+      <h2>서울대 합격자 TOP 30 안의 서울 학교</h2>
+      <p class="cap">여학생이 지원할 수 있는 곳: 대원외고 41 · 하나고 28 · 명덕외고 22 · 대일외고 20 · 한영외고 20 · 현대고 20 · 세화여고 18 · 진선여고 30(일반고) + 이화여고 13 · 한대부고 7</p>
+
+      <div class="chips mchips" role="group" aria-label="성별 필터">
+        <button class="chip" type="button" aria-pressed="true" data-f="all">전체</button>
+        <button class="chip" type="button" aria-pressed="false" data-f="girl">여학생 가능</button>
+        <button class="chip" type="button" aria-pressed="false" data-f="boy">남고</button>
+      </div>
+
+      <div class="mgroup">
+        <h3>외고 — 4교 모두 여학생 가능</h3>
+        <div class="mrow" data-ok="1">
+          <div class="mi"><span class="mname"><b>대원외고</b><span class="sex co">공학</span></span><span class="mmeta">광진 · 외고</span></div>
+          <div class="mnum"><b>41</b><small>명</small></div>
+        </div>
+        <div class="mrow" data-ok="1">
+          <div class="mi"><span class="mname"><b>명덕외고</b><span class="sex co">공학</span></span><span class="mmeta">강서 · 외고</span></div>
+          <div class="mnum"><b>22</b><small>명</small></div>
+        </div>
+        <div class="mrow" data-ok="1">
+          <div class="mi"><span class="mname"><b>대일외고</b><span class="sex co">공학</span></span><span class="mmeta">성북 · 외고</span></div>
+          <div class="mnum"><b>20</b><small>명</small></div>
+        </div>
+        <div class="mrow" data-ok="1">
+          <div class="mi"><span class="mname"><b>한영외고</b><span class="sex co">공학</span></span><span class="mmeta">강동 · 외고</span></div>
+          <div class="mnum"><b>20</b><small>명</small></div>
+        </div>
+      </div>
+
+      <div class="mgroup">
+        <h3>자사고 · 여학생 가능</h3>
+        <div class="mrow" data-ok="1">
+          <div class="mi"><span class="mname"><b>하나고</b><span class="sex co">공학</span></span><span class="mmeta">은평 · 전국단위 자사고 · 전원 기숙사</span></div>
+          <div class="mnum"><b>28</b><small>명</small></div>
+        </div>
+        <div class="mrow" data-ok="1">
+          <div class="mi"><span class="mname"><b>현대고</b><span class="sex co">공학</span></span><span class="mmeta">강남 · 자사고</span></div>
+          <div class="mnum"><b>20</b><small>명</small></div>
+        </div>
+        <div class="mrow" data-ok="1">
+          <div class="mi"><span class="mname"><b>세화여고</b><span class="sex yeo">여고</span></span><span class="mmeta">서초 · 자사고</span></div>
+          <div class="mnum"><b>18</b><small>명</small></div>
+        </div>
+        <div class="mrow" data-ok="1">
+          <div class="mi"><span class="mname"><b>이화여고</b><span class="sex yeo">여고</span></span><span class="mmeta">중구 · 자사고 · TOP 30 밖</span></div>
+          <div class="mnum"><b>13</b><small>명</small></div>
+        </div>
+        <div class="mrow" data-ok="1">
+          <div class="mi"><span class="mname"><b>한대부고</b><span class="sex co">공학</span></span><span class="mmeta">성동 · 자사고 · TOP 30 밖</span></div>
+          <div class="mnum"><b>7</b><small>명</small></div>
+        </div>
+      </div>
+
+      <div class="mgroup">
+        <h3>자사고 · 남고 (참고)</h3>
+        <div class="mrow" data-ok="0">
+          <div class="mi"><span class="mname"><b>휘문고</b><span class="sex nam">남고</span></span><span class="mmeta">강남 · 자사고</span></div>
+          <div class="mnum"><b>50</b><small>명</small></div>
+        </div>
+        <div class="mrow" data-ok="0">
+          <div class="mi"><span class="mname"><b>중동고</b><span class="sex nam">남고</span></span><span class="mmeta">강남 · 자사고</span></div>
+          <div class="mnum"><b>37</b><small>명</small></div>
+        </div>
+        <div class="mrow" data-ok="0">
+          <div class="mi"><span class="mname"><b>선덕고</b><span class="sex nam">남고</span></span><span class="mmeta">도봉 · 자사고</span></div>
+          <div class="mnum"><b>35</b><small>명</small></div>
+        </div>
+        <div class="mrow" data-ok="0">
+          <div class="mi"><span class="mname"><b>세화고</b><span class="sex nam">남고</span></span><span class="mmeta">서초 · 자사고</span></div>
+          <div class="mnum"><b>33</b><small>명</small></div>
+        </div>
+        <div class="mrow" data-ok="0">
+          <div class="mi"><span class="mname"><b>보인고</b><span class="sex nam">남고</span></span><span class="mmeta">송파 · 자사고</span></div>
+          <div class="mnum"><b>32</b><small>명</small></div>
+        </div>
+        <div class="mrow" data-ok="0">
+          <div class="mi"><span class="mname"><b>배재고</b><span class="sex nam">남고</span></span><span class="mmeta">강동 · 자사고</span></div>
+          <div class="mnum"><b>31</b><small>명</small></div>
+        </div>
+      </div>
+
+      <div class="mgroup">
+        <h3>서울 일반고 상위 — 남고가 4곳, 여고는 진선여고</h3>
+        <div class="mrow" data-ok="0">
+          <div class="mi"><span class="mname"><b>단대부고</b><span class="sex nam">남고</span></span><span class="mmeta">강남 · 일반고</span></div>
+          <div class="mnum"><b>37</b><small>명</small></div>
+        </div>
+        <div class="mrow" data-ok="1">
+          <div class="mi"><span class="mname"><b>진선여고</b><span class="sex yeo">여고</span></span><span class="mmeta">강남 · 일반고</span></div>
+          <div class="mnum"><b>30</b><small>명</small></div>
+        </div>
+        <div class="mrow" data-ok="0">
+          <div class="mi"><span class="mname"><b>중산고</b><span class="sex nam">남고</span></span><span class="mmeta">강남 · 일반고</span></div>
+          <div class="mnum"><b>29</b><small>명</small></div>
+        </div>
+        <div class="mrow" data-ok="0">
+          <div class="mi"><span class="mname"><b>상문고</b><span class="sex nam">남고</span></span><span class="mmeta">서초 · 일반고</span></div>
+          <div class="mnum"><b>25</b><small>명</small></div>
+        </div>
+        <div class="mrow" data-ok="0">
+          <div class="mi"><span class="mname"><b>강서고</b><span class="sex nam">남고</span></span><span class="mmeta">양천 · 일반고</span></div>
+          <div class="mnum"><b>21</b><small>명</small></div>
+        </div>
+      </div>
+
+      <p class="src">일반고는 학교군 배정이라 노원(북부학교군)에서는 다른 학교군 일반고로 배정되지 않습니다 — 성별 기준 참고용. 이화여고 13·한대부고 7은 TOP 30 밖(학교 공개 수치).</p>
+    </div>
+
+    <div class="card">
+      <h2>전국 최상위 — 기숙·타지역 학교</h2>
+      <p class="cap">외대부고 64 <span class="sex co">공학</span> 용인 · 화성고 44 화성 · 상산고 29 전주 · 한민고 23 파주 · 민사고 20 횡성 · 충남삼성고 20 아산 · 북일고 18 천안 · 동탄국제고 18 화성</p>
+      <p class="src">"어디 얘기 들었는데 기억이 안 나" 할 때 보는 한 줄 — 모두 기숙사가 있는 전국단위·비평준 학교입니다.</p>
+    </div>
+
+  </section>
+
+  <!-- ══════════ 3. 바뀐 수능 ══════════ -->
+  <section class="panel" id="panel-csat" role="tabpanel" aria-labelledby="tab-csat" hidden>
+
+    <p class="cap">2028학년도 수능(2027년 11월 18일 첫 시행)부터 적용되는 통합형 수능 — 서윤이는 <b>2030년 11월</b>에 이 체제로 응시합니다.</p>
+
+    <div class="card">
+      <h2>2028 수능, 세 가지 변화</h2>
+      <div class="chgs">
+        <div class="chg"><b>선택과목 폐지</b><span>국어·수학·탐구 모두 공통 과목으로 — 과목 선택 없이 응시</span></div>
+        <div class="chg"><b>탐구는 통합사회 + 통합과학</b><span>일반고는 두 과목을 둘 다 응시 (각 25문항 · 40분)</span></div>
+        <div class="chg"><b>직업탐구는 「성공적인 직업생활」 1과목</b><span>특성화고는 통사·통과 대신 25문항 · 40분 한 과목만</span></div>
+      </div>
+      <p class="cap" style="margin-top:10px">영어·한국사·제2외국어·한문은 절대평가로 등급만 적습니다.</p>
+    </div>
+
+    <div class="card">
+      <h2>영역별 문항 · 시간</h2>
+      <table class="tbl2" aria-label="2028 수능 영역별 문항과 시간">
+        <thead><tr><th>영역</th><th>문항</th><th>시간</th><th>평가</th></tr></thead>
+        <tbody>
+          <tr><td><b>국어</b></td><td>45</td><td>80분</td><td>표준점수·백분위·등급</td></tr>
+          <tr><td><b>수학</b></td><td>30</td><td>100분</td><td>표준점수·백분위·등급</td></tr>
+          <tr><td><b>영어</b></td><td>45</td><td>70분</td><td>절대평가 — 등급만</td></tr>
+          <tr><td><b>한국사</b></td><td>20</td><td>30분</td><td>절대평가 — 등급만</td></tr>
+          <tr><td><b>탐구</b></td><td>25×2</td><td>40분×2</td><td>통합사회 + 통합과학</td></tr>
+          <tr><td><b>제2외국어</b></td><td>20</td><td>30분</td><td>절대평가 — 등급만</td></tr>
+        </tbody>
+      </table>
+      <details>
+        <summary class="ds"><div class="dshead"><h2>과목 범위 · 배점 · 시험 시간표 자세히</h2><span class="chev" aria-hidden="true"><svg class="glyph"><use href="#glyph-chevron-down"></use></svg></span></div></summary>
+        <div class="det">
+          <h3>영역별 과목과 시간</h3>
+          <div class="subj">
+            <span class="sn">국어</span>
+            <div class="sb">
+              <div class="st"><b>45문항 · 80분</b><span>표준점수 · 백분위 · 등급</span></div>
+              <p>화법과 언어 · 독서와 작문 · 문학 — 공통, 선택과목 없음. 배점 2·3점</p>
+            </div>
+          </div>
+          <div class="subj">
+            <span class="sn">수학</span>
+            <div class="sb">
+              <div class="st"><b>30문항 · 100분</b><span>표준점수 · 백분위 · 등급</span></div>
+              <p>대수 · 미적분Ⅰ · 확률과 통계 — 공통. 단답형 9문항(30%). <b>심화수학(미적분Ⅱ·기하)은 출제하지 않음</b></p>
+            </div>
+          </div>
+          <div class="subj">
+            <span class="sn">영어</span>
+            <div class="sb">
+              <div class="st"><b>45문항 · 70분</b><span>절대평가 — 등급만</span></div>
+              <p>듣기 17문항 포함. 절대평가 유지</p>
+            </div>
+          </div>
+          <div class="subj">
+            <span class="sn">한국사</span>
+            <div class="sb">
+              <div class="st"><b>20문항 · 30분</b><span>절대평가 — 등급만</span></div>
+              <p>필수 응시</p>
+            </div>
+          </div>
+          <div class="subj">
+            <span class="sn">탐구</span>
+            <div class="sb">
+              <div class="st"><b>각 25문항 · 40분</b><span>표준점수 · 백분위 · 등급 (과목별 따로)</span></div>
+              <p>통합사회 + 통합과학 <b>둘 다 필수</b>. 배점 1.5 / 2 / 2.5점, 답안지 분리, 사이에 15분</p>
+            </div>
+          </div>
+          <div class="subj">
+            <span class="sn">제2<br>외국어</span>
+            <div class="sb">
+              <div class="st"><b>20문항 · 30분</b><span>절대평가 — 등급만</span></div>
+              <p>독일어·프랑스어·스페인어·중국어·일본어·러시아어·아랍어·베트남어·한문 중 1과목. 배점 2·3점</p>
+            </div>
+          </div>
+          <p class="src">EBS 연계 50% 간접 연계 유지 · 등급은 9등급 구분 유지</p>
+          <h3>시험 시간표 — 08:40 시작, 18:05 종료</h3>
+          <div class="tt"><span class="t">08:40–10:00</span><span class="n">1교시 국어</span><span class="q">45문항 80분</span></div>
+          <div class="tt"><span class="t">10:30–12:10</span><span class="n">2교시 수학</span><span class="q">30문항 100분</span></div>
+          <div class="tt"><span class="t">13:10–14:20</span><span class="n">3교시 영어</span><span class="q">45문항 70분</span></div>
+          <div class="tt"><span class="t">14:50–15:20</span><span class="n">4교시 한국사</span><span class="q">20문항 30분</span></div>
+          <div class="tt"><span class="t">15:35–16:15</span><span class="n">4교시 통합사회</span><span class="q">25문항 40분</span></div>
+          <div class="tt"><span class="t">16:30–17:10</span><span class="n">4교시 통합과학</span><span class="q">25문항 40분</span></div>
+          <div class="tt"><span class="t">17:35–18:05</span><span class="n">5교시 제2외국어·한문</span><span class="q">20문항 30분</span></div>
+          <p class="src">현행보다 총 시험 시간이 20분 늘어남. 4교시에는 한국사 → 사회 → 과학 사이에 문답지 회수·배부 15분씩.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="card">
+      <details>
+        <summary class="ds">
+          <div class="dshead"><h2>직업탐구 — 특성화고는 이 영역으로 응시</h2><span class="chev" aria-hidden="true"><svg class="glyph"><use href="#glyph-chevron-down"></use></svg></span></div>
+          <p class="cap"><b>「성공적인 직업생활」 1과목 · 25문항 · 40분</b> — 디미고 같은 특성화고는 통합사회·통합과학 대신 이 영역을 봅니다.</p>
+        </summary>
+        <div class="det">
+          <p class="cap">2028 개편에서 선택과목은 폐지되지만 직업탐구 영역은 그대로 남아, <b>「성공적인 직업생활」 1과목</b>만 응시합니다.</p>
+          <div class="subj" style="margin-top:10px">
+            <span class="sn">직업<br>탐구</span>
+            <div class="sb">
+              <div class="st"><b>25문항 · 40분</b><span>표준점수 · 백분위 · 등급</span></div>
+              <p><b>「성공적인 직업생활」</b> 단일 과목 — 선택과목 없음. 배점 1.5 / 2 / 2.5점</p>
+            </div>
+          </div>
+          <div class="row"><span class="k">일반고</span><span class="v"><b>통합사회 + 통합과학</b> 2과목(각 25문항 · 40분, 사이 15분)을 둘 다 응시</span></div>
+          <div class="row"><span class="k">특성화고</span><span class="v"><b>직업탐구 1과목</b>(25문항 · 40분)만 — 통합사회·통합과학은 보지 않음</span></div>
+          <div class="row"><span class="k">정시</span><span class="v">직업탐구로 <b>특성화고 특별전형</b>에 지원하거나, 통합사회·통합과학을 봐 일반고와 똑같이 지원할 수도 있음</span></div>
+          <p class="src">출처: 교육부 2028 수능 시험·점수 체제(2025.1)</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="card">
+      <h2>내신 5등급제</h2>
+      <p class="cap">2025년 고1부터 전면 적용 — 서윤이(2028년 고1)도 그대로 적용됩니다.</p>
+      <div class="gbar5" aria-hidden="true"><i style="width:10%"></i><i style="width:24%"></i><i style="width:32%"></i><i style="width:24%"></i><i style="width:10%"></i></div>
+      <div class="glegend">
+        <div><b>1등급</b>10%</div>
+        <div><b>2등급</b>24%</div>
+        <div><b>3등급</b>32%</div>
+        <div><b>4등급</b>24%</div>
+        <div><b>5등급</b>10%</div>
+      </div>
+      <div class="row" style="margin-top:10px"><span class="k">기록</span><span class="v">상대평가 1~5등급과 <b>절대평가 성취도 A~E를 함께</b> 적음 (A 기준을 넘으면 인원 제한 없이 A)</span></div>
+      <div class="row"><span class="k">제외</span><span class="v">체육·예술·교양, 과학탐구실험, 사회·과학 융합선택 과목은 석차등급 없이 절대평가만</span></div>
+      <div class="row"><span class="k">학점제</span><span class="v">고교학점제 — 졸업 <b>192학점</b>(교과 174 + 창의적 체험활동 18), 학생이 시간표를 직접 짬</span></div>
+    </div>
+
+    <div class="card">
+      <details>
+        <summary class="ds"><div class="dshead"><h2>외고·자사고, 5등급제에서 유리할까?</h2><span class="chev" aria-hidden="true"><svg class="glyph"><use href="#glyph-chevron-down"></use></svg></span></div></summary>
+        <div class="det">
+          <div class="row"><span class="k">변별력</span><span class="v">1등급이 상위 <b>10%</b>(9등급제는 4%)로 늘어 상위권 변별력이 약해짐 → 대학이 서류·면접·성취도 분포로 가림</span></div>
+          <div class="row"><span class="k">학종</span><span class="v">내신 숫자만 보지 않고 고교 유형을 감안한 맥락 평가. 2026 SKY 학종 모의지원 평균 내신: 일반고 1.87 · 자사고 2.86 · 외고 3.05 (진학사)</span></div>
+          <div class="row"><span class="k">일반고</span><span class="v">상위 10% 안에 들기 유리 → <b>학생부교과</b>와 학교장 추천에 강함</span></div>
+          <div class="row"><span class="k">외고·자사고</span><span class="v">수능최저 없는 <b>학종·서류·면접</b>, 심화·전문 과목에 강함. 대신 내신 경쟁은 여전</span></div>
+          <div class="row"><span class="k">경쟁률</span><span class="v">2027학년도 고입(2026.12.7): 서울 자사고 14곳 일반 1.06:1(전년 1.17) · 외고 6곳 1.68:1(1.75) · 하나고 2.04:1(2.96)</span></div>
+          <p class="src">출처: 교육부·평가원 2028 수능 시험·점수 체제(2025.1) · 2028 대입 개편 확정안(2023.12) · 서울시교육청 원서접수 현황(2026.12.7)</p>
+        </div>
+      </details>
+    </div>
+
+  </section>
+
+  <!-- ══════════ 4. 대입 정보 ══════════ -->
+  <section class="panel" id="panel-uni" role="tabpanel" aria-labelledby="tab-uni" hidden>
+
+    <p class="cap"><b>2031학년도 모집요강은 아직 없습니다</b> — 아래는 2028 대입 개편 확정안과 2026년 4월 30일 공표한 <b>2028학년도 대입전형 시행계획</b> 기준입니다. 2031학년도 시행계획은 2029년 봄 무렵 나오는 흐름이라 그때 다시 확인해야 합니다.</p>
+
+    <div class="card">
+      <h2>한눈에 비교</h2>
+      <div class="cmps">
+        <div class="cmp">
+          <div class="cmph"><b>수시</b><em>80.8%</em></div>
+          <p>학생부교과(정성평가 확대) · 학생부종합(서류·면접) · 논술 — 수능최저 없는 전형이 늘어남</p>
+        </div>
+        <div class="cmp">
+          <div class="cmph"><b>정시</b><em>19.2%</em></div>
+          <p>수능 위주지만 <b>학생부 반영 대학이 늘어남</b> — 주요 11개 대학 정시 정원의 55.2%</p>
+        </div>
+        <div class="cmp">
+          <div class="cmph"><b>특성화고 특별전형</b><em>정원 외 1.5%</em></div>
+          <p>정시 수능 중심 — <b>내신 없이 지원 가능</b> (디미고 졸업생 정시 비중 86~93%)</p>
+        </div>
+        <div class="cmp">
+          <div class="cmph"><b>내신 5등급제</b><em>1등급 10%</em></div>
+          <p>상대평가 1~5등급 + 절대평가 성취도 A~E 병기 — 서윤이(2028년 고1)부터 적용</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <details>
+        <summary class="ds"><div class="dshead"><h2>수시 · 정시 구조 자세히</h2><span class="chev" aria-hidden="true"><svg class="glyph"><use href="#glyph-chevron-down"></use></svg></span></div></summary>
+        <div class="det">
+          <div class="row"><span class="k">규모</span><span class="v">2028학년도 전체 모집 34만 8,789명 중 수시 28만 1,895명(80.8%) · 정시 6만 6,894명(19.2%). 수시의 86.0%가 학생부위주, 정시의 92.4%가 수능위주입니다.</span></div>
+          <div class="row"><span class="k">수시</span><span class="v"><b>학생부교과</b>(정성평가 확대) · <b>학생부종합</b>(서류·면접) · 논술 — 수능최저 없는 전형이 늘어남</span></div>
+          <div class="row"><span class="k">정시</span><span class="v">수능 위주지만 <b>학생부를 반영하는 대학이 늘어남</b> — 주요 11개 대학 정시 정원의 55.2%가 학생부 반영</span></div>
+          <div class="row"><span class="k">SKY</span><span class="v">서울대·연세대·고려대 정시 선발 5,105명 → 4,529명(−13.5%). 정시 학생부 반영 전형 비율 62.3%</span></div>
+          <div class="row"><span class="k">최저</span><span class="v">서울대 수시 <b>수능최저 전면 폐지</b>. 고려대 학교추천도 폐지(의대 제외). 서연고 수시의 57.8%가 수능최저 없이 선발</span></div>
+        </div>
+      </details>
+    </div>
+
+    <div class="card">
+      <details>
+        <summary class="ds">
+          <div class="dshead"><h2>특성화고 특별전형 — 내신 없이 수능 정시</h2><span class="chev" aria-hidden="true"><svg class="glyph"><use href="#glyph-chevron-down"></use></svg></span></div>
+          <p class="cap"><b>가능</b> · 정원 외 1.5% · 동일계열 조건 · 수능 성적 중심</p>
+        </summary>
+        <div class="det">
+          <p class="cap">디미고 같은 특성화고 졸업생은 정시에서 <b>「특성화고교 졸업자 특별전형」</b>(정원 외 1.5%)으로 일반고와 분리된 별도 정원에 지원합니다. 수능 성적 중심이라 <b>내신 없이도 지원할 수 있습니다</b>.</p>
+          <div class="row" style="margin-top:8px"><span class="k">가능?</span><span class="v"><b>가능</b> — 정시 수능 100% 또는 수능 + 서류. 디미고 졸업생 정시 비중 86~93%</span></div>
+          <div class="row"><span class="k">정원</span><span class="v">일반고와 분리된 <b>정원 외 1.5%</b> 별도 전형</span></div>
+          <div class="row"><span class="k">동일계열</span><span class="v">고교 전공과 대학 학과의 <b>동일계열</b> 조건 필수, 학과당 1~2명 모집. 주요대 예시: <b>고려대 · 연세대 · 한양대 · 서울시립대</b> 등</span></div>
+          <div class="row"><span class="k">탐구</span><span class="v">2028 수능 직업탐구 <b>「성공적인 직업생활」</b> 1과목 응시 → ‘바뀐 수능’ 탭 참고</span></div>
+          <div class="row"><span class="k">일반 정시</span><span class="v">통합사회·통합과학을 봐서 <b>일반고와 똑같이</b> 지원하는 것도 가능</span></div>
+          <div class="row"><span class="k">안 되는 곳</span><span class="v">의대·약대나 일부 비상경·비공학 학과는 특성화고 전형 불가</span></div>
+          <div class="row"><span class="k">확인</span><span class="v">일부 대학(서울대·서울시립대 등)은 특성화고 전형에서도 <b>수능최저·서류 반영 여부</b>를 모집요강에서 별도 확인</span></div>
+          <div class="row"><span class="k">2031</span><span class="v">2031학년도 모집요강은 아직 없음. 2028학년도부터 관련 교과 이수 기준(24학점 등) 변경 예정이라 2029년 시행계획 때 다시 확인</span></div>
+        </div>
+      </details>
+    </div>
+
+    <div class="card">
+      <details>
+        <summary class="ds"><div class="dshead"><h2>주요 대학 — 2028학년도 시행계획에서 바뀐 것</h2><span class="chev" aria-hidden="true"><svg class="glyph"><use href="#glyph-chevron-down"></use></svg></span></div></summary>
+        <div class="det">
+          <p class="cap">대학별 2028학년도 시행계획(2026.4.30) 기준 · 최종 모집요강에서 바뀔 수 있음</p>
+          <div class="row" style="margin-top:6px"><span class="k">서울대</span><span class="v">수시 수능최저 폐지. 정시 1단계 수능 100%(3배수) → 2단계 <b>수능 60% + 교과역량평가 40%</b>. 정시 비율 41.5% → 34.3%</span></div>
+          <div class="row"><span class="k">연세대</span><span class="v">추천형 교과 80% + 서류 20%. 정시 <b>학생부 종합평가 10%</b>(기존 정량평가 폐지)</span></div>
+          <div class="row"><span class="k">고려대</span><span class="v">학교추천 교과 80% + 서류 20%, 수능최저 폐지(의대 제외). 정시 교과우수 수능 80% + 교과 20%</span></div>
+          <div class="row"><span class="k">한양대<br>성균관대<br>한국외대</span><span class="v">학생부교과에 정성평가 — 한양대 40% · 성균관대 30% · 한국외대 서류 30%</span></div>
+          <div class="row"><span class="k">서울시립대<br>동국대</span><span class="v">정시에도 학생부 — 서울시립대 수능 80 + 교과 18 + 출결 2 · 동국대 수능 80 + 학생부 20</span></div>
+        </div>
+      </details>
+    </div>
+
+    <div class="card">
+      <details>
+        <summary class="ds"><div class="dshead"><h2>학종 · 세특 · 선택과목 포인트</h2><span class="chev" aria-hidden="true"><svg class="glyph"><use href="#glyph-chevron-down"></use></svg></span></div></summary>
+        <div class="det">
+          <div class="row"><span class="k">변별</span><span class="v">5등급제로 비슷한 등급이 많아 대학이 <b>서류·면접·성취도 분포</b>로 변별</span></div>
+          <div class="row"><span class="k">내신</span><span class="v">학종은 내신 숫자만 보지 않음 — 2026 SKY 학종 모의지원 평균 일반고 1.87 · 자사고 2.86 · 외고 3.05</span></div>
+          <div class="row"><span class="k">과목</span><span class="v">대학이 제시하는 권장·핵심 과목을 확인. 학교 개설 여부를 감안해 <b>어떤 과목을 골라 어떻게 이어갔는지</b>를 봄 (공동교육과정·온라인학교 활용도)</span></div>
+          <div class="row"><span class="k">세특</span><span class="v">수업의 탐구가 독서·활동·후속 탐구로 이어지는 기록이 중요</span></div>
+          <div class="row"><span class="k">출결</span><span class="v">출결·학교폭력 조치도 전형에 반영 — 미인정 결석을 만들지 않기</span></div>
+        </div>
+      </details>
+    </div>
+
+    <div class="warnbox">
+      <h2>미확정 · 주의</h2>
+      <ul>
+        <li><b>2031학년도</b> 대학별 시행계획·모집요강은 아직 발표 전 — 위 숫자는 2028학년도 기준입니다.</li>
+        <li>2028학년도 시행계획도 <b>최종 모집요강</b>에서 바뀔 수 있습니다.</li>
+        <li>고2가 되는 2029년에 새 시행계획이 나오면 이 노트를 고쳐 두겠습니다.</li>
+        <li><b>특성화고 전형</b> — 동일계열 조건과 관련 교과 이수 기준(24학점 등)이 2028학년도부터 바뀔 예정이라, 2031학년도 모집요강이 나오면 이 카드를 다시 손봐야 합니다.</li>
+      </ul>
+    </div>
+
+  </section>
+
+  <!-- ══════════ 5. 로드맵 ══════════ -->
+  <section class="panel" id="panel-roadmap" role="tabpanel" aria-labelledby="tab-roadmap" hidden>
+
+    <div class="card">
+      <div class="rnow"><span>전체 진행</span><b id="rmTotal">0 / 24</b></div>
+      <div class="track"><i id="rmBar"></i></div>
+      <p class="cap">체크한 항목은 자동으로 저장돼요. 서윤이와 아빠가 함께 체크해 보세요.</p>
+    </div>
+
+    <details class="card rmgroup" data-group="now" open>
+      <summary class="rsum">
+        <div class="rhead"><h2>지금 · 중2 겨울</h2><span class="cnt">0/7</span><span class="chev" aria-hidden="true"><svg class="glyph"><use href="#glyph-chevron-down"></use></svg></span></div>
+        <p class="when">2026.12 ~ 2027.02</p>
+        <div class="track"><i></i></div>
+      </summary>
+      <div class="rlist">
+        <button class="chk" type="button" role="checkbox" aria-checked="false" data-k="a1"><span class="box" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span><span class="txt"><b>3학년 1학기 영어 A 목표 세우기</b><small>외고 1단계 = 중2~3 영어 4학기 160점. B가 하나면 −4점</small></span></button>
+        <button class="chk" type="button" role="checkbox" aria-checked="false" data-k="a2"><span class="box" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span><span class="txt"><b>국어·사회(역사) 성취도도 챙기기</b><small>외고 1단계 동점자 처리에 쓰임</small></span></button>
+        <button class="chk" type="button" role="checkbox" aria-checked="false" data-k="a3"><span class="box" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span><span class="txt"><b>출결 관리 시작</b><small>미인정 결석 0 목표. 지각·조퇴·결과 3회 = 결석 1일</small></span></button>
+        <button class="chk" type="button" role="checkbox" aria-checked="false" data-k="a4"><span class="box" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span><span class="txt"><b>겨울방학 고등 수학 예습</b><small>공통수학 → 대수 → 미적분Ⅰ·확률과 통계 (수능 범위)</small></span></button>
+        <button class="chk" type="button" role="checkbox" aria-checked="false" data-k="a5"><span class="box" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span><span class="txt"><b>영어 독해·듣기 + 관심 분야 독서</b><small>자기소개서·면접·세특의 재료</small></span></button>
+        <button class="chk" type="button" role="checkbox" aria-checked="false" data-k="a6"><span class="box" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span><span class="txt"><b>입학설명회 일정 메모</b><small>2027년 4~7월에 열리는 학교가 많음</small></span></button>
+        <button class="chk" type="button" role="checkbox" aria-checked="false" data-k="a7"><span class="box" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span><span class="txt"><b>디미고도 후보로 두고 사회·과학까지 챙기기</b><small>2028학년도부터 디미고 교과 반영이 국·영·수 → 사회·과학 포함 5개 교과로 확대 예고</small></span></button>
+      </div>
+    </details>
+
+    <details class="card rmgroup" data-group="mid">
+      <summary class="rsum">
+        <div class="rhead"><h2>중3 · 고입</h2><span class="cnt">0/11</span><span class="chev" aria-hidden="true"><svg class="glyph"><use href="#glyph-chevron-down"></use></svg></span></div>
+        <p class="when">2027.03 ~ 2027.12</p>
+        <div class="track"><i></i></div>
+      </summary>
+      <div class="rlist">
+        <button class="chk" type="button" role="checkbox" aria-checked="false" data-k="b1"><span class="box" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span><span class="txt"><b>3월: 2028학년도 고입전형 기본계획 확인</b><small>서울시교육청, 보통 3월 말 발표</small></span></button>
+        <button class="chk" type="button" role="checkbox" aria-checked="false" data-k="b2"><span class="box" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span><span class="txt"><b>3~6월: 3학년 1학기 내신</b><small>영어가 가장 중요. 국어·사회·수학·과학도 함께</small></span></button>
+        <button class="chk" type="button" role="checkbox" aria-checked="false" data-k="b3"><span class="box" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span><span class="txt"><b>4~7월: 입학설명회 참석</b><small>대일·대원·하나고·이화여고·한대부고·세화여고</small></span></button>
+        <button class="chk" type="button" role="checkbox" aria-checked="false" data-k="b4"><span class="box" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span><span class="txt"><b>8~9월: 2028학년도 입학전형 요강 확인</b><small>전년도엔 8~9월에 공지</small></span></button>
+        <button class="chk" type="button" role="checkbox" aria-checked="false" data-k="b5"><span class="box" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span><span class="txt"><b>9~12월: 3학년 2학기 내신</b><small>외고는 3학년 2학기 영어를 마지막으로 반영</small></span></button>
+        <button class="chk" type="button" role="checkbox" aria-checked="false" data-k="b6"><span class="box" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span><span class="txt"><b>자기소개서 초안 쓰기</b><small>자사고는 1,200자 이내 — 자기주도학습·인성 두 축</small></span></button>
+        <button class="chk" type="button" role="checkbox" aria-checked="false" data-k="b7"><span class="box" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span><span class="txt"><b>11월: 원서 입력 연습 + 최종 선택</b><small>외고·국제고·자사고·하나고 중 1곳만 지원 가능</small></span></button>
+        <button class="chk" type="button" role="checkbox" aria-checked="false" data-k="b8"><span class="box" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span><span class="txt"><b>12월 초: 원서 접수</b><small>2027학년도 서울 외고·자사고 12.3~12.7 → 2028학년도도 12월 첫 주 예상</small></span></button>
+        <button class="chk" type="button" role="checkbox" aria-checked="false" data-k="b9"><span class="box" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span><span class="txt"><b>12월 중순: 면접</b><small>2027학년도 자사고 12.19 · 외고 12.21 · 하나고 12.21~22</small></span></button>
+        <button class="chk" type="button" role="checkbox" aria-checked="false" data-k="b10"><span class="box" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span><span class="txt"><b>12월 말: 결과 확인 → 1월 추가모집 대비</b><small>2027학년도 발표 12.24(하나고 12.30) · 추가모집 1.11~12</small></span></button>
+        <button class="chk" type="button" role="checkbox" aria-checked="false" data-k="b11"><span class="box" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span><span class="txt"><b>11월: 디미고 원서 — 외고·자사고보다 먼저</b><small>특별 11.3~5 · 일반 11.12~13(2027 기준). 전기고라 합격하면 서울 외고·자사고 지원 불가</small></span></button>
+      </div>
+    </details>
+
+    <details class="card rmgroup" data-group="high">
+      <summary class="rsum">
+        <div class="rhead"><h2>고1 이후 · 2031 대입까지</h2><span class="cnt">0/6</span><span class="chev" aria-hidden="true"><svg class="glyph"><use href="#glyph-chevron-down"></use></svg></span></div>
+        <p class="when">2028.03 ~ 2031.03</p>
+        <div class="track"><i></i></div>
+      </summary>
+      <div class="rlist">
+        <button class="chk" type="button" role="checkbox" aria-checked="false" data-k="c1"><span class="box" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span><span class="txt"><b>고교학점제 192학점 시간표 짜기</b><small>진로에 맞는 선택과목 — 대학 권장·핵심 과목 확인</small></span></button>
+        <button class="chk" type="button" role="checkbox" aria-checked="false" data-k="c2"><span class="box" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span><span class="txt"><b>5등급제 내신 — 1등급은 상위 10%</b><small>절대평가 A~E 병기 · 1등급 10% · 2등급 24% · 3등급 32%</small></span></button>
+        <button class="chk" type="button" role="checkbox" aria-checked="false" data-k="c3"><span class="box" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span><span class="txt"><b>통합사회·통합과학 내신과 수능 모두 준비</b><small>2028 수능 탐구는 두 과목 모두 필수</small></span></button>
+        <button class="chk" type="button" role="checkbox" aria-checked="false" data-k="c4"><span class="box" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span><span class="txt"><b>세특 쌓기: 수업 탐구 → 독서·활동으로 연결</b><small>학종·교과 정성평가에서 세특과 과목 선택을 봄</small></span></button>
+        <button class="chk" type="button" role="checkbox" aria-checked="false" data-k="c5"><span class="box" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span><span class="txt"><b>2029년: 2031학년도 대입전형 시행계획 확인</b><small>2028학년도 시행계획이 2026년 4월에 나온 주기</small></span></button>
+        <button class="chk" type="button" role="checkbox" aria-checked="false" data-k="c6"><span class="box" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span><span class="txt"><b>2030.11: 수능 응시</b><small>국어·수학·영어·한국사·통합사회·통합과학 (+제2외국어·한문)</small></span></button>
+      </div>
+    </details>
+
+  </section>
+
+  </main>
+
+  <footer class="foot">
+    <p>기준일 2026-12-28 · 수치는 2027학년도 입학전형 요강(디미고는 확정 요항)·2026학년도 대입 결과·2028학년도 대입 시행계획 기준이며, 2028학년도 고입과 2031학년도 대입 요강은 발표 전입니다.</p>
+    <p>
+      <a href="https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&amp;boardSeq=102385&amp;lev=0">교육부 2028 수능 시험·점수 체제</a> ·
+      <a href="https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&amp;boardSeq=97551&amp;lev=0">2028 대입 개편 확정안</a> ·
+      <a href="https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=316&amp;boardSeq=106337&amp;lev=0">외고·자사고 현황(2026.3.1)</a> ·
+      <a href="https://jinhak.sen.go.kr/subList/20000000430">서울 고입 주요 일정</a> ·
+      <a href="https://hinfo.sen.go.kr/school/schoolDetail.do?hakgoon=04">하이인포 북부학교군</a> ·
+      <a href="https://www.adiga.kr">대입정보포털 어디가</a> ·
+      <a href="https://www.veritas-a.com/news/articleView.html?idxno=599166">베리타스알파 2026 서울대 합격 최종 톱30</a> ·
+      <a href="https://dimigo-h.goeas.kr/dimigo-h/cm/cntnts/cntntsView.do?mi=13632&amp;cntntsId=1889">디미고 2027 신입생전형요항</a>
+    </p>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.tab'));
+  var panels=[].slice.call(document.querySelectorAll('.panel'));
+  function show(id, store){
+    tabs.forEach(function(t){
+      var on=t.getAttribute('data-tab')===id;
+      t.setAttribute('aria-selected', on?'true':'false');
+      t.tabIndex = on?0:-1;
+    });
+    panels.forEach(function(p){ p.hidden = (p.id !== 'panel-'+id); });
+    if(store){ try{ sessionStorage.setItem('shg.tab', id); }catch(e){} }
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click', function(){ show(t.getAttribute('data-tab'), true); });
+    t.addEventListener('keydown', function(e){
+      var d = e.key==='ArrowRight'?1 : e.key==='ArrowLeft'?-1 : 0;
+      if(!d) return;
+      e.preventDefault();
+      var n = tabs[(i+d+tabs.length)%tabs.length];
+      n.focus(); show(n.getAttribute('data-tab'), true);
+    });
+  });
+  var saved=null; try{ saved=sessionStorage.getItem('shg.tab'); }catch(e){}
+  var ok = saved && panels.some(function(p){ return p.id==='panel-'+saved; });
+  show(ok?saved:'schools', false);
+
+  // 학교 비교 유형 필터
+  var schChips=[].slice.call(document.querySelectorAll('#panel-schools .chips .chip'));
+  var schCards=[].slice.call(document.querySelectorAll('#panel-schools article.school'));
+  var schRows=[].slice.call(document.querySelectorAll('#panel-schools tr[data-cat]'));
+  var schGrps=[].slice.call(document.querySelectorAll('#panel-schools .grp'));
+  schChips.forEach(function(ch){
+    ch.addEventListener('click', function(){
+      var f = ch.getAttribute('data-cat');
+      if(f === '일반고'){ show('top', true); return; }
+      schChips.forEach(function(x){ x.setAttribute('aria-pressed', x===ch?'true':'false'); });
+      schCards.forEach(function(c){ c.hidden = !(f==='all' || c.getAttribute('data-cat')===f); });
+      schRows.forEach(function(r){ r.hidden = !(f==='all' || r.getAttribute('data-cat')===f); });
+      schGrps.forEach(function(g){ g.hidden = !(f==='all' || g.getAttribute('data-cat')===f); });
+    });
+  });
+
+  // 한눈에 비교표 행 → 해당 학교 카드 펼치고 이동
+  schRows.forEach(function(r){
+    function jump(){
+      var id = r.getAttribute('data-jump');
+      var c = document.querySelector('#panel-schools article.school[data-id="'+id+'"]');
+      if(!c) return;
+      var d = c.querySelector('details');
+      if(d) d.open = true;
+      c.scrollIntoView({behavior:'smooth', block:'start'});
+    }
+    r.addEventListener('click', jump);
+    r.addEventListener('keydown', function(e){
+      if(e.key==='Enter' || e.key===' '){ e.preventDefault(); jump(); }
+    });
+  });
+
+  // 명문고 성별 필터
+  var chips=[].slice.call(document.querySelectorAll('#panel-top .chip[data-f]'));
+  var mrows=[].slice.call(document.querySelectorAll('.mrow'));
+  var mgroups=[].slice.call(document.querySelectorAll('.mgroup'));
+  chips.forEach(function(ch){
+    ch.addEventListener('click', function(){
+      chips.forEach(function(x){ x.setAttribute('aria-pressed', x===ch?'true':'false'); });
+      var f=ch.getAttribute('data-f');
+      mrows.forEach(function(r){
+        var okG = (f==='all') || (f==='girl' ? r.getAttribute('data-ok')==='1' : r.getAttribute('data-ok')==='0');
+        r.hidden = !okG;
+      });
+      mgroups.forEach(function(g){
+        var any=[].slice.call(g.querySelectorAll('.mrow')).some(function(r){ return !r.hidden; });
+        g.hidden = !any;
+      });
+    });
+  });
+
+  // 로드맵 체크 (항목별 개별 키)
+  var KEY='shg.rm.';
+  var chks=[].slice.call(document.querySelectorAll('.chk'));
+  var groups=[].slice.call(document.querySelectorAll('.rmgroup'));
+  function paint(){
+    var done=0;
+    groups.forEach(function(g){
+      var items=[].slice.call(g.querySelectorAll('.chk'));
+      var n=items.filter(function(c){ return c.getAttribute('aria-checked')==='true'; }).length;
+      var cnt=g.querySelector('.cnt'); if(cnt) cnt.textContent = n+'/'+items.length;
+      var bar=g.querySelector('.track > i'); if(bar) bar.style.width = (items.length? Math.round(n/items.length*100):0) + '%';
+      done+=n;
+    });
+    var tot=document.getElementById('rmTotal');
+    if(tot) tot.textContent = done+' / '+chks.length;
+    var allBar=document.getElementById('rmBar');
+    if(allBar) allBar.style.width = (chks.length? Math.round(done/chks.length*100):0) + '%';
+  }
+  chks.forEach(function(c){
+    var k=KEY+c.getAttribute('data-k');
+    var v=null; try{ v=localStorage.getItem(k); }catch(e){}
+    c.setAttribute('aria-checked', v==='1' ? 'true' : 'false');
+    c.addEventListener('click', function(){
+      var on = c.getAttribute('aria-checked') !== 'true';
+      c.setAttribute('aria-checked', on?'true':'false');
+      try{ if(on) localStorage.setItem(k,'1'); else localStorage.removeItem(k); }catch(e){}
+      paint();
+    });
+  });
+  paint();
+})();
+</script>
+</body>
+</html>
