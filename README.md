@@ -1,7 +1,7 @@
-# 서윤 진학 노트
+# 고입·대입 진학 노트
 
 고입(2028) · 수능(2030.11) · 대입(2031) 일정과 학교 정보를 한 화면에 정리한 정적 웹 노트입니다.
-피클 앱 안의 미니앱(`seoyoon-highschool-guide`)을 서버 없이 열리는 웹판으로 옮긴 것입니다.
+개인용 진학 노트 앱을 서버 없이 열리는 웹판으로 옮긴 것입니다.
 
 - 주소: <https://jjabseconomy0312.github.io/Unilove_edu/>
 - 검색엔진 노출을 막기 위해 `<meta name="robots" content="noindex, nofollow">`를 넣었습니다.
